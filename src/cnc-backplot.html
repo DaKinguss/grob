@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Sinumerik Backplot · GROB, version 3.5 (derived from CNC Tools 3.41)
+  Sinumerik Backplot · GROB, version 3.7 (derived from CNC Tools 3.41)
   Copyright (c) 2026 Engineering Projects Europe.
   All rights reserved.
 
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="theme-color" content="#14171b">
 <meta name="application-name" content="Sinumerik Backplot">
-<meta name="version" content="3.5">
+<meta name="version" content="3.7">
 <style>
 :root{
   --graphite:#15181c;
@@ -269,7 +269,7 @@ body.light .ht,body.light .hax{color:#8a5300}body.light .hvar{color:#a3246b}
 #msgs .info{color:var(--dim)}
 #view{flex:1;position:relative;background:var(--canvas);min-height:0;isolation:isolate}
 #mcv{position:absolute;inset:0;z-index:-1;pointer-events:none}
-#mcv[hidden],#showModelWrap[hidden],#collWrap[hidden],#machWrap[hidden],#coverWrap[hidden]{display:none}
+#mcv[hidden],#showModelWrap[hidden],#showFixWrap[hidden],#collWrap[hidden],#machWrap[hidden],#coverWrap[hidden]{display:none}
 .mswrap{position:relative;display:inline-flex}
 .msmenu{position:absolute;top:100%;left:0;margin-top:4px;z-index:20;display:flex;flex-direction:column;gap:7px;min-width:250px;
   background:var(--panel);border:1px solid var(--edge);border-radius:7px;padding:9px 11px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -629,6 +629,9 @@ input[type=range]{accent-color:var(--lamp)}
 .secbox{position:absolute;right:10px;bottom:10px;z-index:3;background:var(--panel);border:1px solid var(--edge);border-radius:7px;
   padding:7px 9px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:6px;min-width:250px}
 .secbox[hidden]{display:none}
+.clsopts{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.clsopts[hidden],.clsopts label[hidden],.clsopts select[hidden]{display:none}
+.clsopts input{width:56px}
 .posbox{right:auto;left:10px;min-width:330px}
 .navpad{right:auto;left:10px;top:auto;bottom:10px;min-width:0;padding:4px 6px;flex-direction:row;align-items:center;gap:8px}
 .navpad .secrow{margin:0;font-size:13px;padding:0 2px}
@@ -762,6 +765,23 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
       <span id="clInfo" class="cl-info"></span>
       <span class="cl-actions">
         <button id="clPlot" class="cl-btn" title="Draw the CL's motion. The editor keeps the CL text.">Plot CL</button>
+        <span id="clsOpts" class="clsopts" hidden>
+          <select id="clPost" title="Post for CLS files">
+            <option value="m550">GROB 550T master (O1001, run on the machine)</option>
+            <option value="esprit">GROB post as for ESPRIT (CYCLE800 / TRAORI)</option>
+          </select>
+          <select id="clFrame" title="How the CLS stands on the GROB table">
+            <option value="auto">Frame: auto (NX CLS as it is, MAX-AB CLS turned like NX)</option>
+            <option value="table">Frame: CLS Z = table normal (turn X Y Z → X, Z, −Y)</option>
+            <option value="asis">Frame: CLS as it is</option>
+          </select>
+          <label title="Work offset written in the program">offset <input id="clWo" size="5" value="G505"></label>
+          <label title="CYCLE832 tolerance (master: 0.03 for roughing)">CYCLE832 <input id="clTol" type="number" step="0.001" min="0.001" style="width:64px" value="0.03"></label>
+          <select id="clSpin" title="Spindle speeds">
+            <option value="cls">S: as in the CLS (S per pass)</option>
+            <option value="first">S: one speed (the first, as the master ran)</option>
+          </select>
+        </span>
         <button id="clConvert" class="cl-btn go" title="Write the program for the control in the Control box and replace the CL text">Convert to Sinumerik</button>
         <button id="clKeep" class="cl-btn ghost" title="Hide this bar and keep the file as CL text">Hide</button>
       </span>
@@ -822,6 +842,7 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
           <label class="chk" id="machWrap" hidden title="The machine moving with the program"><input type="checkbox" id="machOn"> machine</label>
           <label class="chk" id="coverWrap" hidden title="The machine's covers (fixed guards): switch off to look inside"><input type="checkbox" id="coverOn" checked> machine covers</label>
           <label class="chk" id="showModelWrap" hidden><input type="checkbox" id="showModel" checked> part model</label>
+          <label class="chk" id="showFixWrap" hidden><input type="checkbox" id="showFix" checked> fixture</label>
           <label class="chk" id="collWrap" hidden title="Check the tools against the part model"><input type="checkbox" id="collOn" checked> collision check<b id="collCount"></b></label>
           <span class="popsep"></span>
           <label class="chk"><input type="checkbox" id="showRapid" checked> rapid moves</label>
@@ -858,9 +879,11 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
       <span class="pop"><button class="popbtn" id="openBtn" title="Open a part model or machine files">&#128194; Open &#9662;</button>
         <span class="popmenu" id="openMenu" hidden>
           <button id="modelBtn" title="STEP, IGES or STL of the part (you can also drop it on the view)">&#9707; Part model (STEP / IGES / STL)…</button>
+          <button id="fixBtn" title="STEP, IGES or STL of the fixture: it sits on the table and turns with it">&#9636; Fixture (STEP / IGES / STL)…</button>
           <button id="machBtn" title="STL / STEP files of the machine groups">&#9881; Machine files…</button>
         </span></span>
       <input type="file" id="modelFile" accept=".step,.stp,.iges,.igs,.stl" hidden>
+      <input type="file" id="fixFile" accept=".step,.stp,.iges,.igs,.stl" hidden>
       <input type="file" id="machFile" accept=".stl,.step,.stp,.iges,.igs" multiple hidden>
       <span class="grow"></span>
       <span class="mswrap"><button id="mouseBtn" class="icon" title="Mouse settings">&#128432;</button>
@@ -943,6 +966,7 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
       <button data-tab="offs">Offsets</button>
       <button data-tab="mach">Machine</button>
       <button data-tab="model">Part model</button>
+      <button data-tab="fix">Fixture</button>
       <button data-tab="axes">Feeds &amp; ref.</button>
       <button data-tab="planes">Planes &amp; colours</button>
       <button data-tab="vars">Variables</button>
@@ -957,6 +981,7 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
       <div id="tab-analytics" class="pane" hidden></div>
       <div id="tab-model" class="pane" hidden></div>
       <div id="tab-offs" class="pane" hidden></div>
+      <div id="tab-fix" class="pane" hidden></div>
       <div id="tab-mach" class="pane" hidden></div>
     </div>
   </section>
@@ -1246,7 +1271,7 @@ function preprocess(text, dialect, skipBlockDel, mode){
     const s=stripComments(raw,mode);
     const parts = (mode==='paren') ? s.split(';') : [s];
     parts.forEach(p=>{
-      let code=p.trim();
+      let code=p.trim().replace(/\b[XYZ]_HOMEPOS\b/gi,'0');
       if(!code) return;
       let del=false;
       if(code[0]==='/'){ del=true; code=code.replace(/^\/\d?\s*/,''); }
@@ -2385,6 +2410,8 @@ function run(text,dialect,opts){
           return execBlock(sub,idx);
         }
         case 'TRAORI':{ st.tcpm=true;
+          /* the tool axis is the one the rotary axes already stand at (A / B set before TRAORI) */
+          { const A=st.a||0,B=st.b||0; st.axis={x:Math.cos(A*D2R)*Math.sin(B*D2R), y:-Math.sin(A*D2R), z:Math.cos(A*D2R)*Math.cos(B*D2R)}; }
           warn(b,'TRAORI: the programmed points are the tool tip in the workpiece system, so the '+
                  'path is plotted as programmed. Orientation is taken from A3/B3/C3 when present, '+
                  'otherwise from the rotary configuration chosen above.','info');
@@ -4803,7 +4830,8 @@ async function modelRemesh(quality){
     modelPanel(); collSchedule(); draw(); }
   catch(err){ evt(MODEL.src.name+': '+(err&&err.message||err),'err'); setMsgTab('events'); }
 }
-async function loadModelFile(file){
+async function loadModelFile(file,target){
+  if(target==='fixture') return loadFixtureFile(file);
   const ext=(file.name.split('.').pop()||'').toLowerCase();
   if(!/^(step|stp|iges|igs|stl)$/.test(ext)){ evt(file.name+': not a STEP, IGES or STL file','err'); setMsgTab('events'); return; }
   evt('Reading '+file.name+'…'+((ext!=='stl'&&!OCCT_PROMISE)?' (the STEP/IGES reader, about 8 MB, is loaded the first time)':''),'info');
@@ -4822,9 +4850,47 @@ async function loadModelFile(file){
     fit();                                  /* the view takes in the new model, wherever it is */
   }catch(err){ evt(file.name+': '+(err&&err.message||err),'err'); setMsgTab('events'); }
 }
+/* ===================== the fixture: on the table, turning and moving with it =====================
+   Loaded like the part (STEP / IGES / STL). Placement: on the table with its own Z up (zero = the
+   table centre on the table face), on the table with Y up (table axes as the Offsets tab), or in the
+   CAM part frame like the part model. Move / rotate in table axes. It is drawn with the table and is
+   part of the collision check (the tool, shank and holder against it).                            */
+const FIX={pos:null,nrm:null,tris:0,name:'',bb:null,edges:null,show:true,color:'#8f7fd6',alpha:1,ver:0,place:'tableZ',off:[0,0,0],rot:[0,0,0]};
+async function loadFixtureFile(file){
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  if(!/^(step|stp|iges|igs|stl)$/.test(ext)){ evt(file.name+': not a STEP, IGES or STL file','err'); setMsgTab('events'); return; }
+  evt('Reading the fixture '+file.name+'…','info'); setMsgTab('events');
+  try{
+    const buf=await file.arrayBuffer();
+    const mesh=(ext==='stl')?parseSTL(buf):(await meshStep(ext,buf,MODEL_Q)).mesh;
+    Object.assign(FIX,mesh,{name:file.name,show:true,ver:FIX.ver+1});
+    document.getElementById('showFix').checked=true; document.getElementById('showFixWrap').hidden=false;
+    const b=mesh.bb, f=v=>(+v.toFixed(3)).toString();
+    evt('Fixture '+file.name+': '+mesh.tris.toLocaleString('en-US')+' triangles, size '+f(b.x1-b.x0)+' × '+f(b.y1-b.y0)+' × '+f(b.z1-b.z0)+' mm, '+fixPlaceLabel()+'.','info');
+    COLL.mesh=null; modelPanel(); showTabName('fix'); collSchedule(); fit();
+  }catch(err){ evt(file.name+': '+(err&&err.message||err),'err'); setMsgTab('events'); }
+}
+function fixPlaceLabel(){ return {tableZ:'on the table, its Z up (zero = table centre on the face)',tableY:'on the table, its Y up (table axes)',cam:'in the CAM part frame (like the part model)'}[FIX.place]; }
+/* fixture file -> program frame (the frame of the toolpath, which turns with the table) */
+function fixMatrix(){
+  const mm=(A,C)=>A.map(r=>[0,1,2].map(j=>r[0]*C[0][j]+r[1]*C[1][j]+r[2]*C[2][j]));
+  const rx=FIX.rot[0]*D2R, ry=FIX.rot[1]*D2R, rz=FIX.rot[2]*D2R;
+  const U=mm([[Math.cos(rz),-Math.sin(rz),0],[Math.sin(rz),Math.cos(rz),0],[0,0,1]],mm([[Math.cos(ry),0,Math.sin(ry)],[0,1,0],[-Math.sin(ry),0,Math.cos(ry)]],[[1,0,0],[0,Math.cos(rx),-Math.sin(rx)],[0,Math.sin(rx),Math.cos(rx)]]));
+  if(FIX.place==='cam'){   /* like the part model: the CAM turn of the CL / CLS, then the user's move */
+    let B=[[1,0,0],[0,1,0],[0,0,1]], t=[0,0,0];
+    if(MODEL_CLFRAME){ const R=MODEL_CLFRAME.R; B=[[R[0][0],R[1][0],R[2][0]],[R[0][1],R[1][1],R[2][1]],[R[0][2],R[1][2],R[2][2]]]; t=MODEL_CLFRAME.t.slice(); }
+    const M=mm(U,B); return {M,T:[0,1,2].map(i=>U[i][0]*t[0]+U[i][1]*t[1]+U[i][2]*t[2]+FIX.off[i])};
+  }
+  /* on the table: file -> table axes (Z up: x, z, -y), then the user's turn and move; table axes ->
+     program frame through the work offset in use: w = P^T (t - wo), P = the offset's A B turn */
+  const R0=FIX.place==='tableZ'?[[1,0,0],[0,0,1],[0,-1,0]]:[[1,0,0],[0,1,0],[0,0,1]];
+  const off=woOf(curWcs()), P=gMul(gRa(off.a||0),gRb(off.b||0)), Pt=gT(P);
+  const M=mm(Pt,mm(U,R0)), d=[FIX.off[0]-(off.x||0),FIX.off[1]-(off.y||0),FIX.off[2]-(off.z||0)];
+  return {M,T:[0,1,2].map(i=>Pt[i][0]*d[0]+Pt[i][1]*d[1]+Pt[i][2]*d[2])};
+}
 function modelPlaceLabel(){
   const cl=(MODEL.place==='cl'||MODEL.place==='auto')&&MODEL_CLFRAME;
-  return cl?'CL part frame (the machine setup of the CL, as the program)':'as in the file (model zero = G55 zero)';
+  return cl?'CAM part frame (turned and placed like the CL / CLS)':'as in the file (model zero = G55 zero)';
 }
 /* model -> plot: q = U.(B.p + t) + off   (B from the CL part frame or identity, U the user rotation X, Y, Z) */
 function modelMatrix(){
@@ -4844,7 +4910,9 @@ function modelMatrix(){
   return {M,T};
 }
 /* the model's box in the plot frame (for Fit) */
-function modelBBox(){
+function fixBBox(){ if(!FIX.pos||!FIX.show) return null; const F=fixMatrix(); return xBox(FIX.bb,{R:F.M,t:F.T}); }
+function modelBBox(){ const a=modelBBox0(), f=fixBBox(); return a&&f?boxUnion3(a,f):(a||f); }
+function modelBBox0(){
   if(!MODEL.pos||!MODEL.show) return null;
   const {M,T}=modelMatrix(), b=MODEL.bb;
   const r={x0:Infinity,y0:Infinity,z0:Infinity,x1:-Infinity,y1:-Infinity,z1:-Infinity};
@@ -4890,6 +4958,11 @@ function modelDraw(){
   const c=document.getElementById('mcv'); if(!c) return;
   const items=[];
   const PM=modelMatrix(), XF=(MACH.on&&MACH.xf)?machDisp(MACH.xf):null;
+  if(FIX.pos&&FIX.show&&!view.lathe){
+    const F=fixMatrix(); let M=F.M, T=F.T;
+    if(XF){ const X=xMul(XF,{R:M,t:T}); M=X.R; T=X.t; }
+    items.push({m:FIX,ver:'f'+FIX.ver,M,T,color:FIX.color,alpha:SECT.on?1:FIX.alpha,edges:true});
+  }
   if(MODEL.pos&&MODEL.show&&!view.lathe){
     let M=PM.M, T=PM.T;
     if(XF){ const X=xMul(XF,{R:M,t:T}); M=X.R; T=X.t; }
@@ -4982,7 +5055,7 @@ function modelDraw(){
     }
   }
   const cached=new Set(); for(const v of TOOLMESH.values()){ if(v.cut) cached.add(v.cut); if(v.hold) cached.add(v.hold); }
-  for(const [m,b] of G.buf) if(!used.has(m)&&!(m===MODEL&&MODEL.pos)&&!MACH.parts.includes(m)&&!cached.has(m)){ gl.deleteBuffer(b.v); gl.deleteBuffer(b.n); G.buf.delete(m); }
+  for(const [m,b] of G.buf) if(!used.has(m)&&!(m===MODEL&&MODEL.pos)&&!(m===FIX&&FIX.pos)&&!MACH.parts.includes(m)&&!cached.has(m)){ gl.deleteBuffer(b.v); gl.deleteBuffer(b.n); G.buf.delete(m); }
   MODEL.drawn=key;
 }
 /* ===================== machine simulation: the GROB machine around the part =====================
@@ -5027,10 +5100,13 @@ function xTr(v){ return {R:[[1,0,0],[0,1,0],[0,0,1]],t:v.slice()}; }
 /* G55 -> CAD frame at the CAD pose: G55 X, Y, Z = CAD Y, Z, X (aDir 1) or -Y, Z, -X (aDir -1); the
    G55 zero sits on the table centre plus the work offset (given in G55 axes)                         */
 const WO_NAMES=['G54','G55','G56','G57','G58','G59'];
-function woKey(wcs){ const m=String(wcs||'').match(/G5[4-9]/); return m?m[0]:'G54'; }
+function woKey(wcs){ const m=String(wcs||'').match(/G5(?:[4-9]\b|\d\d)/); return m?m[0]:'G54'; }
 function woOf(wcs){ const k=woKey(wcs), o=MACH.opt; o.offs=o.offs||{}; if(!o.offs[k]) o.offs[k]={x:0,y:0,z:0,a:0,b:0}; return o.offs[k]; }
 /* the work offset now in use: the one of the current move, else the first one of the program */
-function curWcs(){ const i=showTo<0?0:Math.min(SEGS.length-1,showTo); const s=SEGS[i]||SEGS[0]; return woKey(s&&s.wcs); }
+function curWcs(){
+  if(showTo>=0&&SEGS.length){ const s=SEGS[Math.min(SEGS.length-1,showTo)]; return woKey(s&&s.wcs); }
+  /* no position chosen: the offset the program cuts in (the first feed move), not the one before it */
+  const s=SEGS.find(q=>q.t!=='rapid'&&!q.mach)||SEGS[0]; return woKey(s&&s.wcs); }
 /* program frame -> CAD frame at the CAD pose: the part sits on the table at the offset's X Y Z, turned
    back by the offset's A B (at the programmed A 0, B 0 the program axes are the machine axes)     */
 function machG55toCad(off){
@@ -5075,7 +5151,7 @@ function machHomeFlags(){
   if(MACH_HOME.segs===SEGS) return MACH_HOME.flags;
   const f=new Array(SEGS.length); let home=false;
   for(let i=0;i<SEGS.length;i++){ const s=SEGS[i];
-    if(s.mach||/\bSUPA\b/i.test(PLOT_LINES[s.line-1]||'')){ f[i]=true; home=true; continue; }
+    if(s.mach||/\b(SUPA|G153|G_BACK_TUNNEL)\b/i.test(PLOT_LINES[s.line-1]||'')){ f[i]=true; home=true; continue; }
     if(home){ const L=Math.hypot(s.x2-s.x1,s.y2-s.y1,s.z2-s.z1);
       if(L<1e-6){ f[i]=true; continue; }
       f[i]='homeZ'; home=false; continue; }
@@ -5343,7 +5419,8 @@ function woPanel(){
   let h='<div class="mdl"><div class="mdlhead">Work offsets</div>'+
     '<table class="wotab"><thead><tr><th></th><th>X</th><th>Y</th><th>Z</th><th>A</th><th>B</th><th></th></tr>'+
     '<tr class="dim"><th></th><th colspan="3">program zero from the table centre (mm)</th><th colspan="2">rotary offset (°)</th><th></th></tr></thead><tbody>';
-  for(const k of WO_NAMES){ const w=woOf(k);
+  const names=WO_NAMES.concat([...used].filter(k=>!WO_NAMES.includes(k)).sort(),Object.keys(MACH.opt.offs||{}).filter(k=>!WO_NAMES.includes(k)&&!used.has(k)));
+  for(const k of names){ const w=woOf(k);
     h+='<tr class="'+(k===cur?'cur':'')+'"><td><b>'+k+'</b>'+(used.has(k)?' <span class="tag">in program</span>':'')+'</td>'+
       ['x','y','z','a','b'].map(c=>'<td><input type="number" step="'+(c==='a'||c==='b'?'1':'0.1')+'" data-wo="'+k+'" data-c="'+c+'" value="'+f(w[c])+'"></td>').join('')+
       '<td><button data-woclr="'+k+'" title="Set this offset to 0">0</button>'+(MACH.clWo&&k===woKey(GROB.wo)?' <button data-wocl="'+k+'" title="X Y Z from the CL machine setup">CL</button>':'')+'</td></tr>'; }
@@ -5540,7 +5617,37 @@ function machAxesShow(){ coverUI();
 
 /* ---- the Model tab ---- */
 function showTabName(name){ const b=document.querySelector('.tabs button[data-tab="'+name+'"]'); if(b) b.click(); }
-function modelPanel(){ modelPanel0(); const el=document.getElementById('tab-mach'); if(!el) return;
+function fixPanelHtml(){
+  let h='<div class="mdlhead">Fixture</div>';
+  if(!FIX.pos) return h+'<div class="mdlrow"><button id="fixOpen2">Open fixture…</button><span class="dim">STEP, IGES or STL. It sits on the table, turns with it and is part of the collision check.</span></div>';
+  const b=FIX.bb, f=v=>(+(+v).toFixed(3)).toString();
+  h+='<div class="mdlrow"><b id="fixName"></b> <span class="dim">'+FIX.tris.toLocaleString('en-US')+' triangles · '+f(b.x1-b.x0)+' × '+f(b.y1-b.y0)+' × '+f(b.z1-b.z0)+' mm</span></div>'+
+    '<div class="mdlrow"><label>Placement <select id="fixPlace"><option value="tableZ">On the table, its Z up (zero = table centre on the face)</option>'+
+    '<option value="tableY">On the table, its Y up (table axes)</option><option value="cam">In the CAM part frame (like the part model)</option></select></label></div>'+
+    '<div class="mdlrow">Rotate'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="90" class="mdlnum" data-fr="'+i+'" value="'+FIX.rot[i]+'"></label>').join('')+' °'+
+    '<span class="gap"></span>Move'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="1" class="mdlnum" data-fo="'+i+'" value="'+FIX.off[i]+'"></label>').join('')+' mm</div>'+
+    '<div class="mdlrow"><label>Colour <input type="color" id="fixColor" value="'+FIX.color+'"></label> <label>Opacity <input type="range" id="fixAlpha" min="0.15" max="1" step="0.05" value="'+FIX.alpha+'"></label>'+
+    ' <button id="fixOpen2">Open another…</button> <button id="fixRemove">Remove</button></div>'+
+    '<p class="dim">Move / rotate are in the table\u2019s axes (Y up from the table face at A 0, X along the A axis). The part sits on it through the work offset (Offsets tab, Y = height of the part zero above the table face).</p>';
+  return h;
+}
+function fixPanelWire(){
+  const $=id=>document.getElementById(id);
+  if($('fixOpen2')) $('fixOpen2').onclick=()=>$('fixFile').click();
+  if(!FIX.pos) return;
+  $('fixName').textContent=FIX.name;
+  const ch=()=>{ COLL.mesh=null; collSchedule(); draw(); };
+  $('fixPlace').value=FIX.place; $('fixPlace').onchange=e=>{ FIX.place=e.target.value; ch(); };
+  document.querySelectorAll('[data-fr],[data-fo]').forEach(inp=>inp.oninput=()=>{ const v=parseFloat(inp.value)||0;
+    if(inp.dataset.fr!==undefined) FIX.rot[+inp.dataset.fr]=v; else FIX.off[+inp.dataset.fo]=v; ch(); });
+  $('fixColor').oninput=e=>{ FIX.color=e.target.value; draw(); };
+  $('fixAlpha').oninput=e=>{ FIX.alpha=+e.target.value; draw(); };
+  $('fixRemove').onclick=()=>{ Object.assign(FIX,{pos:null,nrm:null,tris:0,name:'',bb:null,edges:null,ver:FIX.ver+1});
+    $('showFixWrap').hidden=true; ch(); evt('Fixture removed.','info'); modelPanel(); };
+}
+function modelPanel(){ modelPanel0();
+  { const pf=document.getElementById('tab-fix'); if(pf){ pf.innerHTML='<div class="mdl">'+fixPanelHtml()+'</div>'; fixPanelWire(); } }
+  const el=document.getElementById('tab-mach'); if(!el) return;
   el.innerHTML='<div class="mdl">'+machPanelHtml()+'</div>'; machPanelWire(); woPanel();
 }
 function modelPanel0(){
@@ -5555,7 +5662,7 @@ function modelPanel0(){
   el.innerHTML='<div class="mdl">'+
     '<div class="mdlrow"><b></b> <span class="dim">'+MODEL.tris.toLocaleString('en-US')+' triangles · '+f(b.x1-b.x0)+' × '+f(b.y1-b.y0)+' × '+f(b.z1-b.z0)+' mm</span></div>'+
     '<div class="mdlrow"><label>Placement <select id="mdlPlace">'+
-      '<option value="auto">Automatic: CL part frame when the program comes from a CL</option>'+
+      '<option value="auto">Automatic: CAM part frame when the program comes from a CL / CLS</option>'+
       '<option value="file">As in the file (model zero = G55 zero)</option></select></label>'+
       ' <span class="dim" id="mdlPlaceNow"></span></div>'+
     '<div class="mdlrow">Rotate'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="90" class="mdlnum" data-r="'+i+'" value="'+MODEL.rot[i]+'"></label>').join('')+' °'+
@@ -5617,13 +5724,16 @@ function modelPanel0(){
 const COLL={on:true,tol:0.05,hd:40,hl:60,res:null,run:0,busy:false,done:0,total:0,list:[],mesh:null,meshKey:'',t0:0};
 /* the model's triangles in the plot frame, in a grid of cells */
 function collMesh(){
-  if(!MODEL.pos) return null;
-  const X=modelMatrix(), key=[MODEL.ver,X.M.join(),X.T.join()].join('|');
+  if(!MODEL.pos&&!FIX.pos) return null;
+  const X=MODEL.pos?modelMatrix():null, Fx=FIX.pos?fixMatrix():null;
+  const key=[MODEL.ver,X&&X.M.join(),X&&X.T.join(),FIX.ver,Fx&&Fx.M.join(),Fx&&Fx.T.join()].join('|');
   if(COLL.mesh&&COLL.meshKey===key) return COLL.mesh;
-  const P=MODEL.pos, M=X.M, T=X.T, n=MODEL.tris;
-  const V=new Float32Array(P.length), B=new Float32Array(n*6);
-  for(let k=0;k<P.length;k+=3){ const x=P[k],y=P[k+1],z=P[k+2];
-    V[k]=M[0][0]*x+M[0][1]*y+M[0][2]*z+T[0]; V[k+1]=M[1][0]*x+M[1][1]*y+M[1][2]*z+T[1]; V[k+2]=M[2][0]*x+M[2][1]*y+M[2][2]*z+T[2]; }
+  const nModel=MODEL.pos?MODEL.tris:0, n=nModel+(FIX.pos?FIX.tris:0);
+  const V=new Float32Array(n*9), B=new Float32Array(n*6);
+  const put=(Pp,M,T,o0)=>{ for(let k=0;k<Pp.length;k+=3){ const x=Pp[k],y=Pp[k+1],z=Pp[k+2], o=o0+k;
+    V[o]=M[0][0]*x+M[0][1]*y+M[0][2]*z+T[0]; V[o+1]=M[1][0]*x+M[1][1]*y+M[1][2]*z+T[1]; V[o+2]=M[2][0]*x+M[2][1]*y+M[2][2]*z+T[2]; } };
+  if(MODEL.pos) put(MODEL.pos,X.M,X.T,0);
+  if(FIX.pos) put(FIX.pos,Fx.M,Fx.T,nModel*9);
   const bb=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
   for(let t=0;t<n;t++){ const o=t*9, b=t*6;
     for(let c=0;c<3;c++){ const a=V[o+c], e=V[o+3+c], f=V[o+6+c];
@@ -5643,7 +5753,7 @@ function collMesh(){
   for(let i=1;i<cnt.length;i++) cnt[i]+=cnt[i-1];
   const fill=cnt.slice(), list=new Int32Array(cnt[cnt.length-1]);
   for(let t=0;t<n;t++) rng(t,id=>{ list[fill[id]++]=t; });
-  COLL.mesh={V,B,n,bb,cs,g,start:cnt,list,stamp:new Int32Array(n),mark:0}; COLL.meshKey=key;
+  COLL.mesh={V,B,n,nModel,bb,cs,g,start:cnt,list,stamp:new Int32Array(n),mark:0}; COLL.meshKey=key;
   return COLL.mesh;
 }
 /* the tool as convex solids, heights above the tip: cyl {h0,h1,r}, cone {h0,h1,r0,r1}, sph {h,r},
@@ -5802,7 +5912,7 @@ function collSeg(i,M,toolCache){
           let l=lo, h=top; for(let it=0;it<14;it++){ const m=(l+h)/2; if(collGJK(collShrink(p,m),c,a,D,M.V,tt)) l=m; else h=m; }
           if(l>=lo){ lo=l; t=tt; } }
         const V=M.V, o=t*9;
-        return {depth:lo,part:p.part,kind:(s.t==='rapid'||s.mach)?'rapid':(p.part==='tool'?'gouge':p.part),
+        return {depth:lo,part:p.part,kind:(t>=M.nModel)?'fixture':(s.t==='rapid'||s.mach)?'rapid':(p.part==='tool'?'gouge':p.part),
                 x:(V[o]+V[o+3]+V[o+6])/3,y:(V[o+1]+V[o+4]+V[o+7])/3,z:(V[o+2]+V[o+5]+V[o+8])/3,tri:t};
       }
     }
@@ -5815,7 +5925,7 @@ function collSchedule(){ clearTimeout(COLL_TIMER); COLL_TIMER=setTimeout(collSta
 function collStart(){
   const my=++COLL.run;
   COLL.res=null; COLL.list=[]; COLL.done=0; COLL.total=SEGS.length; COLL.busy=false;
-  if(!COLL.on||!MODEL.pos||!SEGS.length){ collShow(); return; }
+  if(!COLL.on||(!MODEL.pos&&!FIX.pos)||!SEGS.length){ collShow(); return; }
   COLL.busy=true; COLL.t0=performance.now(); collShow();
   setTimeout(()=>{
     if(my!==COLL.run) return;
@@ -5832,12 +5942,12 @@ function collStart(){
     slice();
   },20);
 }
-const COLL_TXT={gouge:'the tool cuts into the model',rapid:'rapid move into the model',shank:'the shank hits the model',holder:'the holder hits the model'};
+const COLL_TXT={fixture:'the tool / holder hits the fixture',gouge:'the tool cuts into the model',rapid:'rapid move into the model',shank:'the shank hits the model',holder:'the holder hits the model'};
 /* lines with collisions: the editor marks, the messages, the toolbar count, an event when done */
 function collLines(){
   const by=new Map();
   if(COLL.res) for(const i of COLL.list){ const r=COLL.res[i], l=SEGS[i].line; const o=by.get(l);
-    const sev={rapid:3,holder:3,shank:2,gouge:1}[r.kind];
+    const sev={fixture:3,rapid:3,holder:3,shank:2,gouge:1}[r.kind];
     if(!o||sev>o.sev||(sev===o.sev&&r.depth>o.r.depth)) by.set(l,{r,i,sev}); }
   return [...by.entries()].sort((a,b)=>a[0]-b[0]);
 }
@@ -5849,7 +5959,7 @@ function collShow(finished){
   if(cnt){ cnt.textContent=!COLL.on?'':(COLL.busy?' checking '+Math.round(100*COLL.done/Math.max(1,COLL.total))+'%':(COLL.res?(lines.length?' ⚠ '+lines.length:' ✓'):''));
     cnt.className=lines.length?'collbad':'collok'; }
   const bd=document.getElementById('collBadge');
-  if(bd){ bd.hidden=!(COLL.on&&COLL.res&&lines.length&&MODEL.pos); bd.textContent='⚠ '+lines.length+' collision'+(lines.length>1?'s':''); }
+  if(bd){ bd.hidden=!(COLL.on&&COLL.res&&lines.length&&(MODEL.pos||FIX.pos)); bd.textContent='⚠ '+lines.length+' collision'+(lines.length>1?'s':''); }
   /* editor marks */
   const mk=document.getElementById('colmk');
   if(mk){ mk.innerHTML=''; if(COLL.on) lines.slice(0,3000).forEach(([l,o])=>{ const d=document.createElement('div');
@@ -5857,7 +5967,7 @@ function collShow(finished){
   /* messages: the collisions first */
   const m=document.getElementById('msgs');
   if(m){ m.querySelectorAll('.coll').forEach(e=>e.remove());
-    if(COLL.on&&COLL.res&&MODEL.pos){
+    if(COLL.on&&COLL.res&&(MODEL.pos||FIX.pos)){
       const f=v=>(+v.toFixed(2)).toString();
       const items=lines.slice(0,60).map(([l,o])=>{ const d=document.createElement('div'); d.className='err coll';
         d.dataset.line=l; d.title='Go to line '+l;
@@ -6093,6 +6203,10 @@ document.getElementById('modelBtn').onclick=()=>document.getElementById('modelFi
 document.getElementById('modelFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) loadModelFile(f); };
 document.getElementById('showModel').onchange=e=>{ MODEL.show=e.target.checked; draw(); };
 document.getElementById('machBtn').onclick=()=>document.getElementById('machFile').click();
+document.getElementById('fixBtn').onclick=()=>document.getElementById('fixFile').click();
+setTimeout(()=>{ const pf=document.getElementById('tab-fix'); if(pf&&!pf.innerHTML){ pf.innerHTML='<div class="mdl">'+fixPanelHtml()+'</div>'; fixPanelWire(); } },0);
+document.getElementById('fixFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) loadFixtureFile(f); };
+document.getElementById('showFix').onchange=e=>{ FIX.show=e.target.checked; draw(); };
 document.getElementById('machFile').onchange=e=>{ const fs=[...(e.target.files||[])]; e.target.value=''; if(fs.length) machLoadFiles(fs); };
 document.getElementById('coverOn').onchange=e=>{ MACH.covers=e.target.checked; draw(); };
 document.getElementById('machOn').onchange=e=>{ MACH.on=e.target.checked; if(!MACH.on){ MACH.xf=null; } machSave(); fit(); };
@@ -6334,8 +6448,8 @@ cv.addEventListener('touchend',e=>{ if(!e.touches.length) tch=null;
    APP_UPDATED is the moment this version was published (UTC). build.js may replace the
    value on every deploy (see HANDOVER); it is shown in the viewer's own time zone.      */
 /* the version of this release, shown in the header next to the date */
-const APP_VERSION='3.5';
-const APP_UPDATED=/*@BUILD_TIME*/'2026-11-18T14:57:04Z';
+const APP_VERSION='3.7';
+const APP_UPDATED=/*@BUILD_TIME*/'2026-12-02T15:14:50Z';
 (function(){
   const el=document.getElementById('updated'); if(!el) return;
   const d=new Date(APP_UPDATED); if(isNaN(d)) { el.hidden=true; return; }
@@ -6869,6 +6983,11 @@ function aptToGrob(text,opts){
   }
   const nums=s=>(s.match(/-?\d*\.?\d+(?:[eE][-+]?\d+)?/g)||[]).map(Number);
   let unit=1, partno=null, axis=[0,0,1], rapidNext=false, feed=null, rpm=null, dir='M3', cool=null;
+  /* CAM frame: Z up = the part standing on the table. On the GROB the table normal is the program's Y
+     (A 0: table up, spindle horizontal), so the CLS X Y Z become X, Z, -Y (a turn of -90 deg about X).
+     opts.frame 'asis' keeps the CLS coordinates as they are.                                      */
+  const fr=(opts&&opts.frame)||'auto', nx=/^\s*(TOOL PATH|MSYS)\s*\//im.test(text);
+  const zUp=(fr==='table'||(fr==='auto'&&!nx))?(q=>[q[0],q[2],-q[1]]):null;
   let cutter=null, tnum=null, circle=null;
   const tools=[]; let cur=null;
   const newTool=n=>{ cur={num:n!=null?n:(tools.length+1),cut:cutter,moves:[],rpm:rpm,dir:dir,cool:cool===true}; tools.push(cur); };
@@ -6889,9 +7008,11 @@ function aptToGrob(text,opts){
     if(/^(GOTO|FROM)\s*\//.test(u)){
       const v=nums(u.replace(/^(GOTO|FROM)\s*\//,'')); if(v.length<3) continue;
       if(!cur) newTool(tnum);
-      const p=v.slice(0,3).map(x=>x*unit), a=(v.length>=6)?v.slice(3,6):axis.slice();
+      let p=v.slice(0,3).map(x=>x*unit), a=(v.length>=6)?v.slice(3,6):axis.slice();
       if(v.length>=6) axis=a.slice();
-      cur.moves.push({k:(rapidNext||/^FROM/.test(u))?'rapid':'feed',p,a,f:feed,arc:circle});
+      let arc=circle;
+      if(zUp){ p=zUp(p); a=zUp(a); if(arc) arc={c:zUp(arc.c),n:zUp(arc.n),r:arc.r}; }
+      cur.moves.push({k:(rapidNext||/^FROM/.test(u))?'rapid':'feed',p,a,f:feed,arc});
       rapidNext=false; circle=null; continue; }
   }
   const used=tools.filter(t=>t.moves.some(m=>m.p));
@@ -6967,8 +7088,10 @@ function aptToGrob(text,opts){
     W.endTool(home);
   });
   W.put('M30'); W.blank();
-  notes.push('the CLS points are taken in the work offset frame ('+GROB.wo+'); check the program zero on the machine');
-  return {text:W.out.join('\n'),notes};
+  notes.push(zUp?'the CLS Z (the part standing on the table) is the table normal: CLS X Y Z = program X, -Z, Y in '+GROB.wo+'; check the program zero on the machine'
+                :'the CLS points are taken as they are in the work offset frame ('+GROB.wo+'); check the program zero on the machine');
+  /* the part model in the CAM's own coordinates gets the same turn as the CLS (placement Automatic) */
+  return {text:W.out.join('\n'),notes,frame:(zUp||nx)?{R:[[1,0,0],[0,0,-1],[0,1,0]],t:[0,0,0]}:null};
 }
 
 
@@ -6993,6 +7116,9 @@ function loadProgramText(name,txt,handle){
   if(kind){
     CL_PENDING={kind:kind,name:name}; CL_PLOT_SRC=null;
     clSetTag(kind);
+    document.getElementById('clsOpts').hidden=(kind!=='apt');
+    { const $=id=>document.getElementById(id); $('clPost').value=CLSET.post; $('clFrame').value=CLSET.frame; $('clWo').value=CLSET.wo; $('clTol').value=CLSET.tol; $('clSpin').value=CLSET.spindle;
+      const m=CLSET.post==='m550'; $('clWo').parentNode.hidden=!m; $('clTol').parentNode.hidden=!m; $('clSpin').hidden=!m; }
     clUpdateTarget();
     document.getElementById('clInfo').textContent=name;
     clSetButtons();
@@ -7003,8 +7129,174 @@ function loadProgramText(name,txt,handle){
   autoDialect(txt,name); plot();
 }
 /* CL / CLS -> SINUMERIK for GROB: written by the GROB post (espritToGrob / aptToGrob), then plotted as Sinumerik */
+/* ===================== GROB 550T master post for CLS (NREC MAX-AB / NX) =====================
+   Built from O1001 "One slot 5x roughing": NREC MAX-AB CLS -> NX CLS -> the GROB 550T post of NX ->
+   hand-corrected and run on the machine. The program is the GROB 550T post's output (block layout,
+   numbering, modal words, A / B from the tool vector, B=DC) with the corrections made by hand applied
+   as fixed rules (stage 'master'): work offset G505, tool called by its T name, no GROB group / timer
+   cycles, no conveyor / flushing M codes, no G_RESET, SETMS, SPCON, spindle on before the first move,
+   CYCLE832 instead of ORISON, no TRAFOOF at the end.
+   Stage 'post' gives the post's own output (used to check the reading of the CLS).
+   Frame: an NX CLS (MSYS) is already in the machine frame; a raw NREC CLS (blade axis = Z) is turned
+   as NX turned it: X Y Z -> X, Z, -Y (the blisk axis becomes the table normal, program Y).          */
+const M550={wo:'G505', cyc832:'0.03,1,1', spindle:'cls', aMin:-185, aMax:45};
+function cls550(text,opts){
+  opts=Object.assign({stage:'master',name:'O1001',frame:'auto'},M550,opts||{});
+  const master=opts.stage==='master';
+  const raw=text.replace(/\r/g,'').split('\n');
+  /* APT continuation: a line ending in a single $ goes on with the next one */
+  const lines=[];
+  for(let i=0;i<raw.length;i++){ let l=raw[i];
+    while(/[^$]\$\s*$/.test(l)&&i+1<raw.length){ l=l.replace(/\$\s*$/,'')+raw[++i].trim(); }
+    lines.push(l); }
+  const isNX=lines.some(l=>/^\s*(TOOL PATH|MSYS)\s*\//i.test(l));
+  const turn=opts.frame==='table'||(opts.frame==='auto'&&!isNX);
+  const T=q=>turn?[q[0],q[2],-q[1]]:q;
+  const nums=s=>(s.match(/-?\d+(?:\.\d*)?(?:[eE][-+]?\d+)?|-?\.\d+/g)||[]).map(Number);
+  /* ---- read: tools, each with its events ---- */
+  const tools=[], head=[]; let pendTname=null; let cur=null, opname=null, partno=null, pend=[], spin=null, feed=null, vec=[0,0,1];
+  const newTool=num=>{ cur={num,name:'T'+String(num).padStart(2,'0'),tname:pendTname,len:null,dia:null,cr:null,op:opname,ev:[],spin:null}; pendTname=null; tools.push(cur); };
+  let toolNum=null, tldataLen=null, offsetLen=null, sawMove=false;
+  for(let l of lines){
+    const u=l.replace(/\s+\$\$.*$/,'').trim(); if(!u||/^\$\$/.test(u)) continue;
+    const U=u.toUpperCase();
+    let m;
+    if((m=/^TOOL PATH\s*\/\s*([^,]+)(?:,TOOL,([^,\s]+))?/i.exec(u))){ opname=m[1].trim(); if(m[2]) pendTname=m[2]; continue; }
+    if(/^TLDATA\s*\//i.test(u)){ const v=nums(u.split('/')[1]); if(v.length>=3) tldataLen=v[2]; continue; }
+    if(/^PARTNO/i.test(u)){ partno=u.replace(/^PARTNO\s*/i,''); continue; }
+    if(/^CUTTER\s*\//i.test(u)){ const v=nums(u.split('/')[1]); if(cur&&sawMove){ newTool((toolNum||cur.num)+0); sawMove=false; } if(cur){ cur.dia=v[0]; cur.cr=v[1]; } else pend.push({k:'cutter',v}); continue; }
+    if((m=/^LOAD\s*\/\s*TOOL\s*,\s*(\d+)/i.exec(u))){ toolNum=+m[1]; if(!cur||sawMove){ newTool(toolNum); sawMove=false; } else cur.num=toolNum; continue; }
+    if(/^(SELECT|PAINT|MULTAX|MSYS|FINI|END-OF-PATH|UNITS)/i.test(u)) continue;
+    if(/^PPRINT/i.test(u)){
+      const t=u.replace(/^PPRINT\s?/i,'');
+      if((m=/TOOL NUMBER\s+(\d+)/i.exec(t))){ toolNum=+m[1]; if(cur&&sawMove){ newTool(toolNum); sawMove=false; } else if(cur) cur.num=toolNum; }
+      if((m=/OFFSET\s*=\s*([\d.]+)/i.exec(t))) offsetLen=+m[1];
+      if(!tools.length||!sawMove&&!(cur&&cur.ev.some(e=>e.k==='goto'))){ if(!tools.length) head.push(t); else cur.ev.push({k:'msg',t}); }
+      else cur.ev.push({k:'msg',t});
+      continue; }
+    if((m=/^SPINDL\s*\/\s*(?:RPM\s*,)?\s*([\d.]+)\s*(?:,\s*(CLW|CCLW))?/i.exec(u))){
+      const s=+m[1], d=(m[2]||'CLW').toUpperCase()==='CCLW'?'M4':'M3';
+      if(!cur||!cur.ev.some(e=>e.k==='goto')){ spin={s,d}; if(cur&&cur.spin===null) cur.spin={s,d}; }
+      else cur.ev.push({k:'spin',s,d});
+      continue; }
+    if(/^FEDRAT\s*\//i.test(u)){ const v=nums(u.split('/')[1]); if(v.length){ feed=v[0]; if(cur) cur.ev.push({k:'feed',f:feed}); else pend.push({k:'feed',f:feed}); } continue; }
+    if(/^(GOTO|FROM)\s*\//i.test(u)){
+      const v=nums(u.split('/')[1]); if(v.length<3) continue;
+      if(!cur) newTool(toolNum||1);
+      if(cur.spin===null) cur.spin=spin;
+      if(pend.length){ for(const e of pend) if(e.k==='feed') cur.ev.push(e); else if(e.k==='cutter'){ cur.dia=e.v[0]; cur.cr=e.v[1]; } pend=[]; }
+      if(v.length>=6){ const L=Math.hypot(v[3],v[4],v[5])||1; vec=[v[3]/L,v[4]/L,v[5]/L]; }
+      cur.ev.push({k:'goto',p:T(v.slice(0,3)),a:T(vec)}); sawMove=true; continue; }
+    if(/^STOP/i.test(u)){ if(cur) cur.ev.push({k:'stop'}); continue; }
+  }
+  if(!tools.length) return {text:'',notes:['the CLS has no GOTO moves']};
+  tools.forEach(t=>{ t.len=tldataLen!==null?tldataLen:offsetLen; if(!t.op) t.op=opname||partno||opts.name; });
+  /* ---- numbers as the post writes them ---- */
+  const f4=v=>{ let s=(Math.round(v*1e4)/1e4).toFixed(4).replace(/\.?0+$/,''); return s==='-0'?'0':s; };
+  const msgTxt=t=>t.toUpperCase().replace(/[()]/g,'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7E]/g,'').replace(/"/g,"'");
+  const notes=[]; let outA=0;
+  const ab=(a,prevA)=>{                       /* tool axis (cosA sinB, -sinA, cosA cosB) */
+    let A=-Math.asin(Math.max(-1,Math.min(1,a[1])))*180/Math.PI, B=Math.atan2(a[0],a[2])*180/Math.PI;
+    if(A>opts.aMax+1e-9){ const A2=A-180; if(A2>=opts.aMin){ A=A2; B+=180; } }   /* the other solution, inside the range */
+    else if(prevA!==null&&A<0){ const A2=-180-A; if(A2>=opts.aMin&&Math.abs(A2-prevA)<Math.abs(A-prevA)){ A=A2; B+=180; } }
+    if(A<opts.aMin-1e-9||A>opts.aMax+1e-9) outA++;
+    B=((B%360)+360)%360; return [A,B];
+  };
+  /* ---- lines: each entry is [numbered?, post text, master text (null = left out)] ---- */
+  const E=[]; let N=0;
+  const put=(num,post,mast)=>E.push({num,post,mast:mast===undefined?post:mast});
+  const name=opts.name;
+  put(0,';GROB 550T '+name); put(0,'');
+  put(0,';Programme sosgrob.vercel.app'); put(0,';'+new Date().toISOString().slice(0,16).replace('T',' ')); put(0,'');
+  put(1,'CFTCP');
+  head.forEach(t=>put(0,' MSG("'+msgTxt(t)+'")'));
+  put(1,'G54','G505');
+  put(0,'');
+  put(1,'; -----TOOL LIST-----');
+  tools.forEach(t=>put(0,' ;(**PWM'+String(t.num).padStart(6,'0')+'**L='+(t.len!==null?f4(t.len):'0')+')'));
+  put(0,'');
+  put(1,'G94 G90 G64 G40 G17');
+  put(1,'G_RESET',null);
+  put(0,'');
+  put(1,'M604 ; RINCAGE SOUFFLAGE CONVOYEUR',null); put(1,'M694 ; CONVOYEUR COPEAUX MARCHE',null); put(1,'M692 ; ASPIRATION MARCHE',null);
+  const home=()=>{ put(1,'G_BACK_TUNNEL'); put(1,'G153 X=X_HOMEPOS Y=Y_HOMEPOS'); put(1,'G153 A=DC(0)'); put(1,'G153 B=DC(0)'); };
+  home();
+  let lastA=null;
+  tools.forEach((t,ti)=>{
+    const ev=t.ev, first=ev.find(e=>e.k==='goto');
+    if(!first) return;
+    ev.filter(e=>e.k==='msg'&&ev.indexOf(e)<ev.indexOf(first)&&ti>0).forEach(e=>{ put(0,' MSG("'+msgTxt(e.t)+'")'); e.done=true; });
+    put(0,'; '+'='.repeat(68));
+    const gi=E.length; put(1,'GROUP_BEGIN',''); put(0,' G_TIMER(1)',null); put(0,' G_TIMER(11)',null);
+    put(0,' CYCLE800()');
+    put(1,'G17');
+    const tline=E.length; put(1,'T="PWM'+String(t.num).padStart(6,'0')+'" M6','T="'+(t.tname||t.name)+'" M6');
+    put(1,'; '+(t.tname||t.name)); put(1,'D1');
+    put(1,'SETMS(1)',''); put(1,'G54','G505'); put(1,'SPCON(2) ; activation B','');
+    put(1,'G94 G64 G17 G0');
+    const sp=t.spin||spin||{s:0,d:'M3'};
+    put(0,'',(sp.d==='M4'?'M4':'M3')+' S'+f4(sp.s));
+    put(0,' MSG("'+msgTxt(t.op)+'")');
+    put(1,'G94 S'+f4(sp.s)+' '+sp.d);
+    let [A,B]=ab(first.a,lastA);
+    const sA=f4(A), sB=f4(B);
+    put(1,'G54 G0 A'+sA+' B=DC('+sB+') ;Mode Plafond Inactif','G505 G0 A'+sA+' B=DC('+sB+') ;Mode Plafond Inactif');
+    put(1,'TRAORI');
+    put(1,'ORISON',null); put(0,null,'CYCLE832('+opts.cyc832+')');
+    const P={X:null,Y:null,Z:null,A:sA,B:sB,F:null}; let started=false, curF=null, curS=sp.s;
+    for(const e of ev){
+      if(e.k==='msg'){ if(!e.done) put(0,' MSG("'+msgTxt(e.t)+'")'); continue; }
+      if(e.k==='feed'){ curF=e.f; continue; }
+      if(e.k==='spin'){ if(opts.spindle==='cls'&&e.s!==curS){ put(1,'S'+f4(e.s)+' '+e.d); curS=e.s; } continue; }
+      if(e.k==='stop') continue;
+      const [x,y,z]=e.p.map(f4); let [a,b]=ab(e.a,lastA); lastA=a; const sa=f4(a), sb=f4(b);
+      if(!started){ started=true;
+        put(1,'G0 X'+x+' Y'+y+' M8'); P.X=x; P.Y=y;
+        put(1,'G1 Z'+z+(curF!==null?' F'+f4(curF):'')); P.Z=z; P.F=curF!==null?f4(curF):null; continue; }
+      let w='';
+      if(x!==P.X){ w+=' X'+x; P.X=x; } if(y!==P.Y){ w+=' Y'+y; P.Y=y; } if(z!==P.Z){ w+=' Z'+z; P.Z=z; }
+      if(sa!==P.A){ w+=' A'+sa; P.A=sa; } if(sb!==P.B){ w+=' B=DC('+sb+')'; P.B=sb; }
+      const sf=curF!==null?f4(curF):null; if(sf!==null&&sf!==P.F){ w+=' F'+sf; P.F=sf; }
+      if(w) put(1,w.slice(1));
+    }
+    put(1,'M9'); put(1,'M5'); put(1,'TRAFOOF','');
+    home(); put(1,'M0');
+    put(1,'G_TIMER(0)',''); put(1,'GROUP_END(0,0)',null);
+    E[gi].tref=tline; E[gi].tool=ti;
+  });
+  put(1,'M605 ; ARRET RINCAGE SOUFFLAGE CONVOYEUR',null); put(1,'M693 ; CONVOYEUR COPEAUX ARRET',null); put(1,'M691 ; ASPIRATION ARRET',null);
+  put(1,'M30');
+  /* ---- numbering (as the post numbers, kept in the master: the left-out blocks leave their numbers) ---- */
+  E.forEach(e=>{ if(e.num&&e.post!==null) e.n=++N; });
+  E.forEach(e=>{ if(e.tref!==undefined) e.post='GROUP_BEGIN(0,"N'+E[e.tref].n+' '+(tools[e.tool].tname||tools[e.tool].name)+'",0,0)'; });
+  const out=[];
+  for(const e of E){
+    const txt=master?e.mast:e.post; if(txt===null) continue;
+    if(txt===''){ out.push(''); continue; }
+    const numbered=e.num&&e.post!==null&&!(master&&e.mast!==e.post&&/^(CYCLE832)/.test(e.mast));
+    out.push(numbered?(/^;/.test(txt)?'N'+e.n+txt:'N'+e.n+' '+txt):txt);
+  }
+  if(outA) notes.push(outA+' tool vector(s) need A outside '+opts.aMin+' … '+opts.aMax);
+  if(!isNX&&turn) notes.push('raw MAX-AB CLS turned as NX does: X Y Z -> X, Z, -Y');
+  if(opts.spindle==='cls'&&tools.some(t=>t.ev.some(e=>e.k==='spin'))) notes.push('spindle changes of the CLS kept (S per pass)');
+  let frame={R:[[1,0,0],[0,0,-1],[0,1,0]],t:[0,0,0]};       /* model in the CAM (MAX-AB / NREC) frame, blade axis Z */
+  const ms=lines.find(l=>/^\s*MSYS\s*\//i.test(l));
+  if(ms){ const v=nums(ms.split('/')[1]); if(v.length>=9){ const X=v.slice(3,6), Y=v.slice(6,9), Z=[X[1]*Y[2]-X[2]*Y[1],X[2]*Y[0]-X[0]*Y[2],X[0]*Y[1]-X[1]*Y[0]];
+      frame={R:[X,Y,Z],t:[0,0,0]}; if(v.slice(0,3).some(q=>Math.abs(q)>1e-9)) notes.push('MSYS origin '+v.slice(0,3).join(', ')+' is not applied to the part model'); } }
+  if(opts.frame==='asis'&&!isNX) frame=null;
+  return {text:out.join('\n')+'\n',notes,tools:tools.map(t=>({num:t.num,dia:t.dia,cr:t.cr,len:t.len,name:t.tname||t.name})),isNX,turned:turn,frame};
+}
+
+/* CLS post settings: the master post (default) or the ESPRIT-style GROB post; kept in this browser */
+const CLSET={post:'m550',wo:'G505',tol:'0.03',spindle:'cls',frame:'auto'};
+try{ Object.assign(CLSET,JSON.parse(localStorage.getItem('gm_clset')||'{}')); }catch(e){}
+function clSetSave(){ try{ localStorage.setItem('gm_clset',JSON.stringify(CLSET)); }catch(e){} }
 function clGrob(kind,text){
-  try{ const r=(kind==='esprit')?espritToGrob(text):aptToGrob(text);
+  try{ const nm=((CL_PENDING&&CL_PENDING.name)||'O1001').replace(/\.[^.]+$/,'');
+       const r=(kind==='esprit')?espritToGrob(text)
+         :(CLSET.post==='m550'?cls550(text,{name:nm,wo:CLSET.wo,cyc832:(parseFloat(CLSET.tol)||0.03)+',1,1',spindle:CLSET.spindle,frame:CLSET.frame})
+         :aptToGrob(text,{frame:CLSET.frame}));
+       if(r.tools) r.tools=r.tools.map(t=>({num:t.num,dia:t.dia,cr:t.cr,len:t.len}));
        if(!r.text) return {err:'Not converted: '+(r.notes.join('; ')||'no motion in the file')};
        return r; }
   catch(err){ return {err:'The CL could not be read: '+err.message}; }
@@ -7039,6 +7331,12 @@ function convertPendingCl(){
   if(res.notes.length){ info.textContent=p.name; document.getElementById('clKeep').textContent='Close'; }
   else document.getElementById('clbar').hidden=true;
 }
+[['clPost','post'],['clFrame','frame'],['clWo','wo'],['clTol','tol'],['clSpin','spindle']].forEach(([id,k])=>{
+  document.getElementById(id).onchange=e=>{ let v=e.target.value.trim(); if(k==='wo'){ v=v.toUpperCase(); if(!/^G5\d\d?$/.test(v)){ e.target.value=CLSET.wo; return; } }
+    CLSET[k]=v; clSetSave();
+    const m=CLSET.post==='m550', $=x=>document.getElementById(x); $('clWo').parentNode.hidden=!m; $('clTol').parentNode.hidden=!m; $('clSpin').hidden=!m;
+    if(CL_PENDING&&CL_PLOT_SRC!==null) clPlot(); };
+});
 document.getElementById('clConvert').onclick=convertPendingCl;
 document.getElementById('clPlot').onclick=clPlot;
 document.getElementById('clKeep').onclick=()=>{ CL_PENDING=null; CL_PLOT_SRC=null; document.getElementById('clbar').hidden=true;
