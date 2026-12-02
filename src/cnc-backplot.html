@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Sinumerik Backplot · GROB, version 3.7.1 (derived from CNC Tools 3.41)
+  Sinumerik Backplot · GROB, version 3.8 (derived from CNC Tools 3.41)
   Copyright (c) 2026 Engineering Projects Europe.
   All rights reserved.
 
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="theme-color" content="#14171b">
 <meta name="application-name" content="Sinumerik Backplot">
-<meta name="version" content="3.7.1">
+<meta name="version" content="3.8">
 <style>
 :root{
   --graphite:#15181c;
@@ -269,7 +269,7 @@ body.light .ht,body.light .hax{color:#8a5300}body.light .hvar{color:#a3246b}
 #msgs .info{color:var(--dim)}
 #view{flex:1;position:relative;background:var(--canvas);min-height:0;isolation:isolate}
 #mcv{position:absolute;inset:0;z-index:-1;pointer-events:none}
-#mcv[hidden],#showModelWrap[hidden],#showFixWrap[hidden],#collWrap[hidden],#machWrap[hidden],#coverWrap[hidden]{display:none}
+#mcv[hidden],#showModelWrap[hidden],#showFixWrap[hidden],#stockWrap[hidden],#collWrap[hidden],#machWrap[hidden],#coverWrap[hidden]{display:none}
 .mswrap{position:relative;display:inline-flex}
 .msmenu{position:absolute;top:100%;left:0;margin-top:4px;z-index:20;display:flex;flex-direction:column;gap:7px;min-width:250px;
   background:var(--panel);border:1px solid var(--edge);border-radius:7px;padding:9px 11px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -843,6 +843,7 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
           <label class="chk" id="coverWrap" hidden title="The machine's covers (fixed guards): switch off to look inside"><input type="checkbox" id="coverOn" checked> machine covers</label>
           <label class="chk" id="showModelWrap" hidden><input type="checkbox" id="showModel" checked> part model</label>
           <label class="chk" id="showFixWrap" hidden><input type="checkbox" id="showFix" checked> fixture</label>
+          <label class="chk" id="stockWrap" hidden title="The blank with the material removed up to the position shown"><input type="checkbox" id="stockOn" checked> blank / material removal</label>
           <label class="chk" id="collWrap" hidden title="Check the tools against the part model"><input type="checkbox" id="collOn" checked> collision check<b id="collCount"></b></label>
           <span class="popsep"></span>
           <label class="chk"><input type="checkbox" id="showRapid" checked> rapid moves</label>
@@ -880,10 +881,12 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
         <span class="popmenu" id="openMenu" hidden>
           <button id="modelBtn" title="STEP, IGES or STL of the part (you can also drop it on the view)">&#9707; Part model (STEP / IGES / STL)…</button>
           <button id="fixBtn" title="STEP, IGES or STL of the fixture: it sits on the table and turns with it">&#9636; Fixture (STEP / IGES / STL)…</button>
+          <button id="blankBtn" title="STEP, IGES or STL of the blank: the material removed by the program is shown">&#9635; Blank (STEP / IGES / STL)…</button>
           <button id="machBtn" title="STL / STEP files of the machine groups">&#9881; Machine files…</button>
         </span></span>
       <input type="file" id="modelFile" accept=".step,.stp,.iges,.igs,.stl" hidden>
       <input type="file" id="fixFile" accept=".step,.stp,.iges,.igs,.stl" hidden>
+      <input type="file" id="blankFile" accept=".step,.stp,.iges,.igs,.stl" hidden>
       <input type="file" id="machFile" accept=".stl,.step,.stp,.iges,.igs" multiple hidden>
       <span class="grow"></span>
       <span class="mswrap"><button id="mouseBtn" class="icon" title="Mouse settings">&#128432;</button>
@@ -967,6 +970,7 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
       <button data-tab="mach">Machine</button>
       <button data-tab="model">Part model</button>
       <button data-tab="fix">Fixture</button>
+      <button data-tab="blank">Blank</button>
       <button data-tab="axes">Feeds &amp; ref.</button>
       <button data-tab="planes">Planes &amp; colours</button>
       <button data-tab="vars">Variables</button>
@@ -982,6 +986,7 @@ button.icon{min-width:30px;padding-left:6px;padding-right:6px}
       <div id="tab-model" class="pane" hidden></div>
       <div id="tab-offs" class="pane" hidden></div>
       <div id="tab-fix" class="pane" hidden></div>
+      <div id="tab-blank" class="pane" hidden></div>
       <div id="tab-mach" class="pane" hidden></div>
     </div>
   </section>
@@ -4102,7 +4107,8 @@ function bbox(){
 function fit(){
   if(MACH.on&&MACH.parts.length){ machUpdate(showTo<0?SEGS.length-1:showTo,null); const mb=machBBox();
     if(mb){ const keep=BBOX; BBOX=mb; try{ fitBox(); } finally{ BBOX=keep; } draw(); return; } }
-  const mb=modelBBox();
+  let mb=modelBBox();
+  if(STOCK.on&&STOCK.D){ const sb=stockBlankBox(); mb=mb?boxUnion3(mb,sb):sb; }
   if(mb){ const keep=BBOX; BBOX=keep?{x0:Math.min(keep.x0,mb.x0),y0:Math.min(keep.y0,mb.y0),z0:Math.min(keep.z0,mb.z0),
       x1:Math.max(keep.x1,mb.x1),y1:Math.max(keep.y1,mb.y1),z1:Math.max(keep.z1,mb.z1)}:mb;
     try{ fitBox(); } finally{ BBOX=keep; } draw(); return; }
@@ -4930,15 +4936,15 @@ function modelGL(){
   const c=document.getElementById('mcv');
   const gl=c.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false});
   if(!gl){ MGL={none:true}; return MGL; }
-  const vs=`attribute vec3 p; attribute vec3 n;
+  const vs=`attribute vec3 p; attribute vec3 n; attribute vec3 c;
     uniform mat3 M; uniform vec3 T, C, Ru, Rv, Rw; uniform vec2 S, P; uniform float K;
     uniform vec4 Q;
-    varying float D, F; varying vec3 NV;
-    void main(){ vec3 g=M*p+T; vec3 q=g-C; float u=dot(Ru,q), v=dot(Rv,q), w=dot(Rw,q);
+    varying float D, F; varying vec3 NV; varying vec3 VC;
+    void main(){ VC=c; vec3 g=M*p+T; vec3 q=g-C; float u=dot(Ru,q), v=dot(Rv,q), w=dot(Rw,q);
       D=dot(Q.xyz,g)-Q.w;
       vec3 m=normalize(M*n); NV=vec3(dot(Ru,m),dot(Rv,m),dot(Rw,m)); F=NV.z;
       gl_Position=vec4(u*S.x+P.x, v*S.y+P.y, -w*K, 1.0); }`;
-  const fs=`precision highp float; uniform vec4 col; uniform float on, flt; varying float D, F; varying vec3 NV;
+  const fs=`precision highp float; uniform vec4 col; uniform float on, flt, vc; varying float D, F; varying vec3 NV; varying vec3 VC;
     void main(){ if(on>0.5&&D>0.0) discard;
       if(flt>0.5){ gl_FragColor=col; return; }
       if(on>0.5&&F<0.0){ gl_FragColor=vec4(0.93,0.55,0.18,1.0); return; }
@@ -4946,13 +4952,14 @@ function modelGL(){
       vec3 L1=normalize(vec3(0.35,0.55,0.76)), L2=normalize(vec3(-0.6,-0.3,0.5));
       float d=max(dot(n,L1),0.0)*0.62+max(dot(n,L2),0.0)*0.22;
       float sp=pow(max(dot(reflect(-L1,n),vec3(0.0,0.0,1.0)),0.0),28.0)*0.28;
-      vec3 c=col.rgb*(0.26+d)+vec3(sp);
+      vec3 base=vc>0.5?VC:col.rgb;
+      vec3 c=base*(0.26+d)+vec3(sp);
       gl_FragColor=vec4(min(c,vec3(1.0)), col.a); }`;
   const sh=(t,s)=>{ const o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o);
     if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   const pr=gl.createProgram(); gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr);
-  const U={}; ['M','T','C','Ru','Rv','Rw','S','P','K','col','Q','on','flt'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
-  MGL={gl,pr,U,ap:gl.getAttribLocation(pr,'p'),an:gl.getAttribLocation(pr,'n'),c,ver:-1};
+  const U={}; ['M','T','C','Ru','Rv','Rw','S','P','K','col','Q','on','flt','vc'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  MGL={gl,pr,U,ap:gl.getAttribLocation(pr,'p'),an:gl.getAttribLocation(pr,'n'),ac:gl.getAttribLocation(pr,'c'),c,ver:-1};
   return MGL;
 }
 function modelDraw(){
@@ -4964,6 +4971,7 @@ function modelDraw(){
     if(XF){ const X=xMul(XF,{R:M,t:T}); M=X.R; T=X.t; }
     items.push({m:FIX,ver:'f'+FIX.ver,M,T,color:FIX.color,alpha:SECT.on?1:FIX.alpha,edges:true});
   }
+  items.push(...stockItems(XF));
   if(MODEL.pos&&MODEL.show&&!view.lathe){
     let M=PM.M, T=PM.T;
     if(XF){ const X=xMul(XF,{R:M,t:T}); M=X.R; T=X.t; }
@@ -5016,9 +5024,10 @@ function modelDraw(){
   gl.uniform1f(G.U.flt,0);
   const bind=it=>{
     const m=it.m; let b=G.buf.get(m);
-    if(!b){ b={v:gl.createBuffer(),n:gl.createBuffer(),e:null,ver:null}; G.buf.set(m,b); }
+    if(!b){ b={v:gl.createBuffer(),n:gl.createBuffer(),e:null,c:null,ver:null}; G.buf.set(m,b); }
     if(b.ver!==it.ver){ gl.bindBuffer(gl.ARRAY_BUFFER,b.v); gl.bufferData(gl.ARRAY_BUFFER,m.pos,gl.STATIC_DRAW);
       gl.bindBuffer(gl.ARRAY_BUFFER,b.n); gl.bufferData(gl.ARRAY_BUFFER,m.nrm,gl.STATIC_DRAW);
+      if(m.col){ b.c=b.c||gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b.c); gl.bufferData(gl.ARRAY_BUFFER,m.col,gl.STATIC_DRAW); }
       if(m.edges&&m.edges.length){ b.e=b.e||gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b.e); gl.bufferData(gl.ARRAY_BUFFER,m.edges,gl.STATIC_DRAW); }
       b.ver=it.ver; }
     used.add(m);
@@ -5032,6 +5041,8 @@ function modelDraw(){
     gl.uniform4fv(G.U.col,[col[0],col[1],col[2],alpha]);
     gl.bindBuffer(gl.ARRAY_BUFFER,b.v); gl.enableVertexAttribArray(G.ap); gl.vertexAttribPointer(G.ap,3,gl.FLOAT,false,0,0);
     gl.bindBuffer(gl.ARRAY_BUFFER,b.n); gl.enableVertexAttribArray(G.an); gl.vertexAttribPointer(G.an,3,gl.FLOAT,false,0,0);
+    if(G.ac>=0){ if(it.vcol&&b.c){ gl.bindBuffer(gl.ARRAY_BUFFER,b.c); gl.enableVertexAttribArray(G.ac); gl.vertexAttribPointer(G.ac,3,gl.FLOAT,false,0,0); gl.uniform1f(G.U.vc,1); }
+      else { gl.disableVertexAttribArray(G.ac); gl.vertexAttrib3f(G.ac,1,1,1); gl.uniform1f(G.U.vc,0); } }
     gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1,1);
     gl.drawArrays(gl.TRIANGLES,0,it.m.tris*3);
     gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -5042,6 +5053,7 @@ function modelDraw(){
     gl.uniform1f(G.U.flt,1); gl.uniform4fv(G.U.col,[col[0],col[1],col[2],Math.min(1,alpha*0.9)]);
     gl.bindBuffer(gl.ARRAY_BUFFER,b.e); gl.enableVertexAttribArray(G.ap); gl.vertexAttribPointer(G.ap,3,gl.FLOAT,false,0,0);
     gl.disableVertexAttribArray(G.an); gl.vertexAttrib3f(G.an,0,0,1);
+    if(G.ac>=0){ gl.disableVertexAttribArray(G.ac); gl.vertexAttrib3f(G.ac,1,1,1); gl.uniform1f(G.U.vc,0); }
     gl.drawArrays(gl.LINES,0,it.m.edges.length/3);
     gl.uniform1f(G.U.flt,0);
   };
@@ -5056,9 +5068,397 @@ function modelDraw(){
     }
   }
   const cached=new Set(); for(const v of TOOLMESH.values()){ if(v.cut) cached.add(v.cut); if(v.hold) cached.add(v.hold); }
-  for(const [m,b] of G.buf) if(!used.has(m)&&!(m===MODEL&&MODEL.pos)&&!(m===FIX&&FIX.pos)&&!MACH.parts.includes(m)&&!cached.has(m)){ gl.deleteBuffer(b.v); gl.deleteBuffer(b.n); G.buf.delete(m); }
+  const live=new Set(STOCK.chunks.values());
+  for(const [m,b] of G.buf) if(!used.has(m)&&!(m===MODEL&&MODEL.pos)&&!(m===FIX&&FIX.pos)&&!MACH.parts.includes(m)&&!cached.has(m)&&!live.has(m)){ gl.deleteBuffer(b.v); gl.deleteBuffer(b.n); if(b.c) gl.deleteBuffer(b.c); G.buf.delete(m); }
   MODEL.drawn=key;
 }
+/* ===================== blank and 3D material removal (distance field) =====================
+   The material is a signed distance field on a regular grid in the program frame (negative inside the
+   material), kept only in a narrow band of ±BAND around the surface and stored as 8-bit values.
+   - The blank sets the field: box and cylinder exactly; a blank file (STEP / IGES / STL) by the
+     distance to its triangles near the surface and inside / outside by rays along the grid's Y.
+   - Each feed move removes the tool swept along it: the tool is a solid of revolution (end mill,
+     bull nose, ball: a rounded cylinder; drill / chamfer: cone + cylinder) and its distance along a
+     straight move is convex in the move parameter, so the nearest position is found exactly by a
+     golden-section search. 5-axis moves are split so the tool axis turns at most 0.5° per part.
+     The field becomes max(field, -tool): exact for the swept tool, not cubes.
+   - The surface is rebuilt by surface nets per chunk of the grid (only the chunks a move touched),
+     with normals from the field's gradient, so cut faces are smooth. Faces made by the tool are
+     coloured as cut, the rest in the blank's colour.                                            */
+const STOCK={on:false,show:true,blank:null,color:'#9aa6b2',cutColor:'#d9b44a',detail:'normal',
+  D:null,D0:null,cut:null,nx:0,ny:0,nz:0,o:[0,0,0],h:1,band:1,upto:0,chunks:new Map(),ver:0,busy:false,
+  t0:0,cutMs:0,meshMs:0,run:0,seg:null};
+const STOCK_DETAIL={coarse:220,normal:340,fine:500};
+const STOCK_CS=24;                                   /* chunk size in cells */
+/* ---- the blank: {kind:'box'|'cyl'|'file', ...} in the program frame ---- */
+function stockBlankBox(){
+  const b=STOCK.blank; if(!b) return null;
+  if(b.kind==='box') return {x0:b.lo[0],y0:b.lo[1],z0:b.lo[2],x1:b.hi[0],y1:b.hi[1],z1:b.hi[2]};
+  if(b.kind==='cyl'){ const r=b.r, c=b.c, ax=b.axis, lo=[c[0]-r,c[1]-r,c[2]-r], hi=[c[0]+r,c[1]+r,c[2]+r]; lo[ax]=b.h0; hi[ax]=b.h1;
+    return {x0:lo[0],y0:lo[1],z0:lo[2],x1:hi[0],y1:hi[1],z1:hi[2]}; }
+  if(b.kind==='file'){ const X=stockFileXf(); return xBox(b.mesh.bb,{R:X.M,t:X.T}); }
+  return null;
+}
+/* signed distance of the analytic blanks */
+function stockBlankSd(x,y,z){
+  const b=STOCK.blank;
+  if(b.kind==='box'){
+    const qx=Math.abs(x-(b.lo[0]+b.hi[0])/2)-(b.hi[0]-b.lo[0])/2, qy=Math.abs(y-(b.lo[1]+b.hi[1])/2)-(b.hi[1]-b.lo[1])/2, qz=Math.abs(z-(b.lo[2]+b.hi[2])/2)-(b.hi[2]-b.lo[2])/2;
+    const mx=qx>0?qx:0, my=qy>0?qy:0, mz=qz>0?qz:0; return Math.sqrt(mx*mx+my*my+mz*mz)+Math.min(Math.max(qx,qy,qz),0);
+  }
+  /* cylinder (with an optional bore: a ring) along axis b.axis */
+  const p=[x,y,z], ax=b.axis, u=(ax+1)%3, v=(ax+2)%3;
+  const du=p[u]-b.c[u], dv=p[v]-b.c[v], rr=Math.sqrt(du*du+dv*dv);
+  let dr=rr-b.r; if(b.ri>0) dr=Math.max(dr,b.ri-rr);
+  const dh=Math.abs(p[ax]-(b.h0+b.h1)/2)-(b.h1-b.h0)/2;
+  const mr=dr>0?dr:0, mh=dh>0?dh:0; return Math.sqrt(mr*mr+mh*mh)+Math.min(Math.max(dr,dh),0);
+}
+/* ---- the grid ---- */
+function stockInit(){
+  STOCK.run++;
+  const bb=stockBlankBox(); if(!bb){ STOCK.D=null; return false; }
+  const ext=[bb.x1-bb.x0,bb.y1-bb.y0,bb.z1-bb.z0], L=Math.max(...ext);
+  let h=L/(STOCK_DETAIL[STOCK.detail]||340);
+  const cells=e=>Math.ceil(e/h)+5;
+  while(cells(ext[0])*cells(ext[1])*cells(ext[2])>60e6) h*=1.1;
+  STOCK.h=h; STOCK.band=2.5*h;
+  STOCK.o=[bb.x0-2*h,bb.y0-2*h,bb.z0-2*h]; STOCK.nx=cells(ext[0]); STOCK.ny=cells(ext[1]); STOCK.nz=cells(ext[2]);
+  const N=STOCK.nx*STOCK.ny*STOCK.nz;
+  STOCK.D=new Int8Array(N); STOCK.cut=new Uint8Array(N);
+  const {nx,ny,nz,o,band}=STOCK, s=127/band;
+  if(STOCK.blank.kind==='file') stockInitMesh();
+  else for(let k=0;k<nz;k++){ const z=o[2]+k*h; for(let j=0;j<ny;j++){ const y=o[1]+j*h; let idx=nx*(j+ny*k);
+      for(let i=0;i<nx;i++,idx++){ const d=stockBlankSd(o[0]+i*h,y,z); STOCK.D[idx]=d>=band?127:d<=-band?-127:Math.round(d*s); } } }
+  STOCK.D0=STOCK.D.slice(); STOCK.upto=0; STOCK.chunks=new Map(); stockDirtyAll(); STOCK.ver++;
+  return true;
+}
+/* a blank file: inside / outside by rays along the grid's Y through each (x, z) column, distance to
+   the triangles near the surface */
+function stockFileXf(){
+  const b=STOCK.blank, R0=b.place==='cam'&&MODEL_CLFRAME?MODEL_CLFRAME.R:null;
+  let M=[[1,0,0],[0,1,0],[0,0,1]], T=[0,0,0];
+  if(R0){ M=[[R0[0][0],R0[1][0],R0[2][0]],[R0[0][1],R0[1][1],R0[2][1]],[R0[0][2],R0[1][2],R0[2][2]]]; T=MODEL_CLFRAME.t.slice(); }
+  return {M,T:[T[0]+b.off[0],T[1]+b.off[1],T[2]+b.off[2]]};
+}
+function stockInitMesh(){
+  const {nx,ny,nz,o,h,band}=STOCK, D=STOCK.D, m=STOCK.blank.mesh, X=stockFileXf(), M=X.M, T=X.T, s=127/band;
+  const n=m.tris, V=new Float64Array(n*9);
+  for(let k=0;k<n*3;k++){ const x=m.pos[k*3],y=m.pos[k*3+1],z=m.pos[k*3+2];
+    V[k*3]=M[0][0]*x+M[0][1]*y+M[0][2]*z+T[0]; V[k*3+1]=M[1][0]*x+M[1][1]*y+M[1][2]*z+T[1]; V[k*3+2]=M[2][0]*x+M[2][1]*y+M[2][2]*z+T[2]; }
+  /* inside / outside: crossings of each (x, z) column with the triangles, sorted along Y */
+  const cols=new Map();
+  for(let t=0;t<n;t++){ const o9=t*9;
+    const ax=V[o9],az=V[o9+2],bx=V[o9+3],bz=V[o9+5],cx=V[o9+6],cz=V[o9+8];
+    const i0=Math.max(0,Math.ceil((Math.min(ax,bx,cx)-o[0])/h)), i1=Math.min(nx-1,Math.floor((Math.max(ax,bx,cx)-o[0])/h));
+    const k0=Math.max(0,Math.ceil((Math.min(az,bz,cz)-o[2])/h)), k1=Math.min(nz-1,Math.floor((Math.max(az,bz,cz)-o[2])/h));
+    const den=(bz-cz)*(ax-cx)+(cx-bx)*(az-cz); if(Math.abs(den)<1e-12) continue;
+    for(let k=k0;k<=k1;k++) for(let i=i0;i<=i1;i++){
+      const px=o[0]+i*h+1e-7, pz=o[2]+k*h+1.3e-7;
+      const l1=((bz-cz)*(px-cx)+(cx-bx)*(pz-cz))/den, l2=((cz-az)*(px-cx)+(ax-cx)*(pz-cz))/den, l3=1-l1-l2;
+      if(l1<0||l2<0||l3<0) continue;
+      const y=l1*V[o9+1]+l2*V[o9+4]+l3*V[o9+7], key=i+nx*k; let a=cols.get(key); if(!a){ a=[]; cols.set(key,a); } a.push(y); } }
+  D.fill(127);
+  for(const [key,ys] of cols){ ys.sort((p,q)=>p-q); const i=key%nx, k=(key-i)/nx;
+    for(let q=0;q+1<ys.length;q+=2){ const j0=Math.max(0,Math.ceil((ys[q]-o[1])/h)), j1=Math.min(ny-1,Math.floor((ys[q+1]-o[1])/h));
+      for(let j=j0;j<=j1;j++) D[i+nx*(j+ny*k)]=-127; } }
+  /* exact distance near the surface */
+  const near=new Float32Array(D.length).fill(band);
+  const pt=(px,py,pz,o9)=>{       /* distance point - triangle */
+    const ax=V[o9],ay=V[o9+1],az=V[o9+2],bx=V[o9+3],by=V[o9+4],bz=V[o9+5],cx=V[o9+6],cy=V[o9+7],cz=V[o9+8];
+    const abx=bx-ax,aby=by-ay,abz=bz-az,acx=cx-ax,acy=cy-ay,acz=cz-az,apx=px-ax,apy=py-ay,apz=pz-az;
+    const d1=abx*apx+aby*apy+abz*apz, d2=acx*apx+acy*apy+acz*apz;
+    if(d1<=0&&d2<=0) return Math.hypot(apx,apy,apz);
+    const bpx=px-bx,bpy=py-by,bpz=pz-bz, d3=abx*bpx+aby*bpy+abz*bpz, d4=acx*bpx+acy*bpy+acz*bpz;
+    if(d3>=0&&d4<=d3) return Math.hypot(bpx,bpy,bpz);
+    const vc=d1*d4-d3*d2; if(vc<=0&&d1>=0&&d3<=0){ const v=d1/(d1-d3); return Math.hypot(apx-v*abx,apy-v*aby,apz-v*abz); }
+    const cpx=px-cx,cpy=py-cy,cpz=pz-cz, d5=abx*cpx+aby*cpy+abz*cpz, d6=acx*cpx+acy*cpy+acz*cpz;
+    if(d6>=0&&d5<=d6) return Math.hypot(cpx,cpy,cpz);
+    const vb=d5*d2-d1*d6; if(vb<=0&&d2>=0&&d6<=0){ const w=d2/(d2-d6); return Math.hypot(apx-w*acx,apy-w*acy,apz-w*acz); }
+    const va=d3*d6-d5*d4; if(va<=0&&(d4-d3)>=0&&(d5-d6)>=0){ const w=(d4-d3)/((d4-d3)+(d5-d6)); return Math.hypot(px-(bx+w*(cx-bx)),py-(by+w*(cy-by)),pz-(bz+w*(cz-bz))); }
+    const dn=1/(va+vb+vc), v=vb*dn, w=vc*dn; return Math.hypot(apx-abx*v-acx*w,apy-aby*v-acy*w,apz-abz*v-acz*w);
+  };
+  for(let t=0;t<n;t++){ const o9=t*9;
+    const lo=[0,1,2].map(c=>Math.min(V[o9+c],V[o9+3+c],V[o9+6+c])-band), hi=[0,1,2].map(c=>Math.max(V[o9+c],V[o9+3+c],V[o9+6+c])+band);
+    const i0=Math.max(0,Math.ceil((lo[0]-o[0])/h)), i1=Math.min(nx-1,Math.floor((hi[0]-o[0])/h));
+    const j0=Math.max(0,Math.ceil((lo[1]-o[1])/h)), j1=Math.min(ny-1,Math.floor((hi[1]-o[1])/h));
+    const k0=Math.max(0,Math.ceil((lo[2]-o[2])/h)), k1=Math.min(nz-1,Math.floor((hi[2]-o[2])/h));
+    for(let k=k0;k<=k1;k++) for(let j=j0;j<=j1;j++){ let idx=i0+nx*(j+ny*k);
+      for(let i=i0;i<=i1;i++,idx++){ const d=pt(o[0]+i*h,o[1]+j*h,o[2]+k*h,o9); if(d<near[idx]) near[idx]=d; } } }
+  for(let q=0;q<D.length;q++){ const d=near[q]; if(d<band) D[q]=Math.round((D[q]<0?-d:d)*s); }
+}
+/* ---- the tool as a distance in its own frame: r from the axis, a along the axis from the tip ---- */
+function stockToolSd(t){
+  const R=Math.max(0.05,(t.dia||10)/2), L=Math.max(R,t.len||40);
+  if(t.type==='drill'||t.type==='chamfer'){
+    const tipH=t.type==='drill'?R/Math.tan(59*D2R):R/Math.tan(Math.max(15,(t.ang||90)/2)*D2R), r0=t.type==='drill'?0:R*0.15;
+    const P=[[0,0],[r0,0],[R,tipH],[R,L],[0,L]];               /* the profile, closed along the axis */
+    return (r,a)=>{ let dm=Infinity, inside=false;
+      for(let i=0,j=P.length-1;i<P.length;j=i++){ const [x1,y1]=P[j],[x2,y2]=P[i];
+        const ex=x2-x1, ey=y2-y1, wx=r-x1, wy=a-y1, l=Math.max(0,Math.min(1,(wx*ex+wy*ey)/(ex*ex+ey*ey||1)));
+        const dx=wx-ex*l, dy=wy-ey*l; dm=Math.min(dm,dx*dx+dy*dy);
+        if(((y1>a)!==(y2>a))&&(r<(x2-x1)*(a-y1)/(y2-y1)+x1)) inside=!inside; }
+      return inside?-Math.sqrt(dm):Math.sqrt(dm); };
+  }
+  const c=t.type==='ball'?R:t.type==='bull'?Math.min(R,Math.max(0,t.cr||0)):0;
+  const hx=R-c, hy=L/2-c;                                      /* rounded rectangle (r, a) about (0, L/2) */
+  return (r,a)=>{ const qx=r-hx, qy=Math.abs(a-L/2)-hy;
+    const mx=qx>0?qx:0, my=qy>0?qy:0; return Math.sqrt(mx*mx+my*my)+(qx>qy?(qx<0?qx:0):(qy<0?qy:0))-c; };
+}
+/* ---- remove one feed move: tip from p0 to p1, axis a0 -> a1 ---- */
+function stockCutMove(p0,p1,a0,a1,tool){
+  const sd=stockToolSd(tool), R=Math.max(0.05,(tool.dia||10)/2), L=Math.max(R,tool.len||40);
+  const ang=Math.acos(Math.max(-1,Math.min(1,a0[0]*a1[0]+a0[1]*a1[1]+a0[2]*a1[2])))/D2R;
+  const steps=Math.max(1,Math.ceil(ang/0.5));
+  const {nx,ny,nz,o,h,band}=STOCK, D=STOCK.D, CUT=STOCK.cut, s=127/band, ib=band/127, dirty=STOCK.dirty;
+  for(let st=0;st<steps;st++){
+    const f0=st/steps, f1=(st+1)/steps, fm=(st+0.5)/steps;
+    let ax=a0[0]+(a1[0]-a0[0])*fm, ay=a0[1]+(a1[1]-a0[1])*fm, az=a0[2]+(a1[2]-a0[2])*fm; const al=Math.hypot(ax,ay,az)||1; ax/=al; ay/=al; az/=al;
+    const cx=p0[0]+(p1[0]-p0[0])*f0, cy=p0[1]+(p1[1]-p0[1])*f0, cz=p0[2]+(p1[2]-p0[2])*f0;
+    const dx=(p1[0]-p0[0])*(f1-f0), dy=(p1[1]-p0[1])*(f1-f0), dz=(p1[2]-p0[2])*(f1-f0);
+    /* the box of the swept tool, plus the band */
+    const ex=R+band;
+    const xs=[cx,cx+dx,cx+ax*L,cx+dx+ax*L], ys=[cy,cy+dy,cy+ay*L,cy+dy+ay*L], zs=[cz,cz+dz,cz+az*L,cz+dz+az*L];
+    const i0=Math.max(0,Math.floor((Math.min(...xs)-ex-o[0])/h)), i1=Math.min(nx-1,Math.ceil((Math.max(...xs)+ex-o[0])/h));
+    const j0=Math.max(0,Math.floor((Math.min(...ys)-ex-o[1])/h)), j1=Math.min(ny-1,Math.ceil((Math.max(...ys)+ex-o[1])/h));
+    const k0=Math.max(0,Math.floor((Math.min(...zs)-ex-o[2])/h)), k1=Math.min(nz-1,Math.ceil((Math.max(...zs)+ex-o[2])/h));
+    if(i0>i1||j0>j1||k0>k1) continue;
+    /* the axis segment swept along the move is a parallelogram; its distance minus R is a lower
+       bound of the swept tool's distance, so most cells are passed over without the exact search */
+    const da=dx*ax+dy*ay+dz*az, dpx=dx-ax*da, dpy=dy-ay*da, dpz=dz-az*da, dpl2=dpx*dpx+dpy*dpy+dpz*dpz;
+    const f=(wx,wy,wz,t)=>{ const vx=wx-dx*t, vy=wy-dy*t, vz=wz-dz*t, a=vx*ax+vy*ay+vz*az;
+      return sd(Math.sqrt(Math.max(0,vx*vx+vy*vy+vz*vz-a*a)),a); };
+    let changed=false;
+    for(let k=k0;k<=k1;k++){ const wz=o[2]+k*h-cz;
+      for(let j=j0;j<=j1;j++){ const wy=o[1]+j*h-cy; let idx=i0+nx*(j+ny*k);
+        for(let i=i0;i<=i1;i++,idx++){
+          const q=D[idx]; if(q>=127) continue;                 /* already air, far from material */
+          const wx=o[0]+i*h-cx, dOld=q*ib;
+          /* lower bound: distance to the axis band { t*Dperp + s*a } */
+          const wa=wx*ax+wy*ay+wz*az;
+          let tl=dpl2>1e-18?((wx-ax*wa)*dpx+(wy-ay*wa)*dpy+(wz-az*wa)*dpz)/dpl2:0; tl=tl<0?0:tl>1?1:tl;
+          const bx=wx-dx*tl, by=wy-dy*tl, bz=wz-dz*tl, sa0=bx*ax+by*ay+bz*az, sa=sa0<0?0:sa0>L?L:sa0;
+          const ex2=bx-ax*sa, ey2=by-ay*sa, ez2=bz-az*sa; const lb=Math.sqrt(ex2*ex2+ey2*ey2+ez2*ez2)-R;
+          if(lb>=-dOld) continue;
+          /* upper bound: the tool at the nearest point of the band; when it is close to the lower
+             bound (the side of the tool, or deep inside it) it is the distance, no search needed */
+          const ub=f(wx,wy,wz,tl);
+          if(ub<=-band||ub-lb<0.02*h){ const nu=-ub; if(nu<=dOld) continue; D[idx]=nu>=band?127:Math.round(nu*s); CUT[idx]=1; changed=true; continue; }
+          /* exact: the nearest tool position along the move (golden section, the distance is convex) */
+          let lo=0, hi=1, x1=0.381966, x2=0.618034, f1=f(wx,wy,wz,x1), f2=f(wx,wy,wz,x2);
+          for(let it=0;it<16;it++){ if(f1<f2){ hi=x2; x2=x1; f2=f1; x1=lo+0.381966*(hi-lo); f1=f(wx,wy,wz,x1); } else { lo=x1; x1=x2; f1=f2; x2=lo+0.618034*(hi-lo); f2=f(wx,wy,wz,x2); } }
+          const dt=Math.min(f1,f2,f(wx,wy,wz,0),f(wx,wy,wz,1));
+          const nv=-dt; if(nv<=dOld) continue;
+          D[idx]=nv>=band?127:Math.round(nv*s); CUT[idx]=1; changed=true;
+        } } }
+    if(changed){ const C=STOCK_CS;
+      for(let ck=Math.max(0,Math.floor((k0-1)/C));ck<=Math.floor((k1+1)/C);ck++) for(let cj=Math.max(0,Math.floor((j0-1)/C));cj<=Math.floor((j1+1)/C);cj++) for(let ci=Math.max(0,Math.floor((i0-1)/C));ci<=Math.floor((i1+1)/C);ci++) dirty.add(ci+','+cj+','+ck); }
+  }
+}
+function stockDirtyAll(){ STOCK.dirty=new Set(); const C=STOCK_CS;
+  for(let k=0;k*C<STOCK.nz;k++) for(let j=0;j*C<STOCK.ny;j++) for(let i=0;i*C<STOCK.nx;i++) STOCK.dirty.add(i+','+j+','+k); }
+/* ---- surface nets for one chunk: vertices at the field's zero inside each cell, quads across the
+   edges where the sign changes, normals from the gradient ---- */
+function stockMeshChunk(ci,cj,ck){
+  const {nx,ny,nz,o,h,band}=STOCK, D=STOCK.D, CUT=STOCK.cut, C=STOCK_CS, ib=band/127;
+  const I0=ci*C, J0=cj*C, K0=ck*C, I1=Math.min(nx-1,I0+C), J1=Math.min(ny-1,J0+C), K1=Math.min(nz-1,K0+C);
+  /* quick test: all of one sign -> no surface */
+  let neg=false,pls=false;
+  for(let k=K0;k<=K1&&!(neg&&pls);k++) for(let j=J0;j<=J1;j++){ let idx=I0+nx*(j+ny*k); for(let i=I0;i<=I1;i++,idx++){ if(D[idx]<0) neg=true; else pls=true; } }
+  if(!(neg&&pls)) return null;
+  const vmap=new Map(), P=[], Nn=[], Cc=[];
+  const cc=STOCK.cutRGB, bc=STOCK.blankRGB;
+  const val=(i,j,k)=>D[i+nx*(j+ny*k)];
+  const vert=(i,j,k)=>{                                         /* the vertex of cell (i..i+1, j.., k..) */
+    const key=i+','+j+','+k; let v=vmap.get(key); if(v!==undefined) return v;
+    if(i<0||j<0||k<0||i>=nx-1||j>=ny-1||k>=nz-1) return -1;
+    let sx=0,sy=0,sz=0,n=0, cut=0;
+    const g=[]; for(let c=0;c<8;c++){ const di=c&1,dj=(c>>1)&1,dk=(c>>2)&1; const idx=(i+di)+nx*((j+dj)+ny*(k+dk)); g.push(D[idx]); if(CUT[idx]) cut=1; }
+    const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+    for(const [a,b] of E){ const va=g[a], vb=g[b]; if((va<0)===(vb<0)) continue;
+      const t=va/(va-vb); const ax=a&1,ay=(a>>1)&1,az=(a>>2)&1,bx=b&1,by=(b>>1)&1,bz=(b>>2)&1;
+      sx+=ax+(bx-ax)*t; sy+=ay+(by-ay)*t; sz+=az+(bz-az)*t; n++; }
+    if(!n){ vmap.set(key,-1); return -1; }
+    const gx=(g[1]+g[3]+g[5]+g[7])-(g[0]+g[2]+g[4]+g[6]), gy=(g[2]+g[3]+g[6]+g[7])-(g[0]+g[1]+g[4]+g[5]), gz=(g[4]+g[5]+g[6]+g[7])-(g[0]+g[1]+g[2]+g[3]);
+    const gl=Math.hypot(gx,gy,gz)||1;
+    v=P.length/3; P.push(o[0]+(i+sx/n)*h,o[1]+(j+sy/n)*h,o[2]+(k+sz/n)*h); Nn.push(gx/gl,gy/gl,gz/gl);
+    const col=cut?cc:bc; Cc.push(col[0],col[1],col[2]); vmap.set(key,v); return v;
+  };
+  const T=[];
+  const quad=(a,b,c,d,flip)=>{ if(a<0||b<0||c<0||d<0) return; if(flip) T.push(a,c,b,a,d,c); else T.push(a,b,c,a,c,d); };
+  for(let k=K0;k<K1+(K1===nz-1?0:0);k++) for(let j=J0;j<J1;j++) for(let i=I0;i<I1;i++){
+    const v0=val(i,j,k);
+    if(j>0&&k>0){ const v1=val(i+1,j,k); if((v0<0)!==(v1<0)) quad(vert(i,j-1,k-1),vert(i,j,k-1),vert(i,j,k),vert(i,j-1,k),v0<0); }
+    if(i>0&&k>0){ const v1=val(i,j+1,k); if((v0<0)!==(v1<0)) quad(vert(i-1,j,k-1),vert(i-1,j,k),vert(i,j,k),vert(i,j,k-1),v0<0); }
+    if(i>0&&j>0){ const v1=val(i,j,k+1); if((v0<0)!==(v1<0)) quad(vert(i-1,j-1,k),vert(i,j-1,k),vert(i,j,k),vert(i-1,j,k),v0<0); }
+  }
+  if(!T.length) return null;
+  /* flat arrays per triangle corner (the renderer draws non-indexed triangles) */
+  const n=T.length, pos=new Float32Array(n*3), nrm=new Float32Array(n*3), col=new Float32Array(n*3);
+  let bb={x0:Infinity,y0:Infinity,z0:Infinity,x1:-Infinity,y1:-Infinity,z1:-Infinity};
+  for(let q=0;q<n;q++){ const v=T[q]*3; pos[q*3]=P[v]; pos[q*3+1]=P[v+1]; pos[q*3+2]=P[v+2]; nrm[q*3]=Nn[v]; nrm[q*3+1]=Nn[v+1]; nrm[q*3+2]=Nn[v+2]; col[q*3]=Cc[v]; col[q*3+1]=Cc[v+1]; col[q*3+2]=Cc[v+2];
+    if(P[v]<bb.x0)bb.x0=P[v]; if(P[v]>bb.x1)bb.x1=P[v]; if(P[v+1]<bb.y0)bb.y0=P[v+1]; if(P[v+1]>bb.y1)bb.y1=P[v+1]; if(P[v+2]<bb.z0)bb.z0=P[v+2]; if(P[v+2]>bb.z1)bb.z1=P[v+2]; }
+  return {pos,nrm,col,tris:n/3,bb};
+}
+
+/* ---- following the simulation: the moves up to the shown position are removed, a little each frame ---- */
+function stockReset(){ if(!STOCK.D) return; STOCK.run++; STOCK.D.set(STOCK.D0); STOCK.cut.fill(0); STOCK.upto=0; stockDirtyAll(); stockKick(); }
+function stockTarget(){ if(!SEGS.length) return 0; if(PLAYPART&&SEGS[PLAYPART.k]) return PLAYPART.k; return showTo<0?SEGS.length:Math.min(SEGS.length,showTo+1); }
+let STOCK_RAF=0;
+function stockKick(){ if(STOCK_RAF||!STOCK.on||!STOCK.D) return;
+  /* during playback the removal goes with the frames; catching up (a jump, a new blank) it runs as fast as it can */
+  STOCK_RAF=PLAYPART?requestAnimationFrame(stockStep):setTimeout(stockStep,0); }
+function stockColours(){ const rgb=h=>[0,2,4].map(i=>parseInt(h.replace('#','').substr(i,2),16)/255); STOCK.blankRGB=rgb(STOCK.color); STOCK.cutRGB=rgb(STOCK.cutColor); }
+function stockStep(){
+  STOCK_RAF=0;
+  if(!STOCK.on||!STOCK.D) return;
+  const target=stockTarget(), t0=performance.now();
+  if(target<STOCK.upto){ STOCK.D.set(STOCK.D0); STOCK.cut.fill(0); STOCK.upto=0; stockDirtyAll(); }
+  /* remove material: about 25 ms per frame */
+  let i=STOCK.upto;
+  while(i<target&&performance.now()-t0<(PLAYPART?25:60)){
+    const s=SEGS[i];
+    if(s&&s.t!=='rapid'&&!s.mach&&!noTool(s.tool)&&s.proc!=='turn'){
+      const t=normTool(TOOLS.get(s.tool)||defaultTool(s.tool,s.proc));
+      const ue=v=>{ const l=Math.hypot(v.x,v.y,v.z)||1; return [v.x/l,v.y/l,v.z/l]; };
+      const a1=ue(s.av||{x:0,y:0,z:1}), pv=i>0?SEGS[i-1]:null;
+      const a0=(pv&&pv.tool===s.tool&&pv.av&&Math.abs(pv.x2-s.x1)+Math.abs(pv.y2-s.y1)+Math.abs(pv.z2-s.z1)<1e-6)?ue(pv.av):a1;
+      stockCutMove([s.x1,s.y1,s.z1],[s.x2,s.y2,s.z2],a0,a1,t);
+    }
+    i++;
+  }
+  STOCK.upto=i; STOCK.cutMs+=performance.now()-t0;
+  /* rebuild the surface of the chunks that changed: about 20 ms per frame (all of them when done) */
+  const t1=performance.now(), done=STOCK.upto>=target;
+  stockColours();
+  for(const key of [...STOCK.dirty]){
+    if(!done&&performance.now()-t1>20) break;
+    STOCK.dirty.delete(key);
+    const [a,b,c]=key.split(',').map(Number), m=stockMeshChunk(a,b,c), old=STOCK.chunks.get(key);
+    if(m){ m.key=key; m.v=(old?old.v:0)+1; STOCK.chunks.set(key,m); } else STOCK.chunks.delete(key);
+  }
+  STOCK.meshMs+=performance.now()-t1;
+  /* while catching up, the view is redrawn a few times a second, not every frame */
+  const fin=!(STOCK.upto<target||STOCK.dirty.size), now=performance.now();
+  /* (at least 4 x the time a redraw takes, so a slow graphics card does not hold the removal back) */
+  if(fin||PLAYPART||now-(STOCK.lastDraw||0)>Math.max(700,4*(STOCK.drawMs||0))){ stockStatus(); draw(); STOCK.lastDraw=performance.now(); STOCK.drawMs=STOCK.lastDraw-now; }
+  if(!fin) stockKick();
+}
+function stockStatus(){
+  const el=document.getElementById('stockStatus'); if(!el) return;
+  if(!STOCK.blank){ el.textContent='no blank'; return; }
+  const n=SEGS.length, tg=stockTarget(), tris=[...STOCK.chunks.values()].reduce((a,m)=>a+m.tris,0);
+  el.textContent=!STOCK.on?'material removal off':(STOCK.upto<tg?'removing… '+Math.round(100*STOCK.upto/Math.max(1,n))+'% of the program':
+    'up to move '+STOCK.upto+' of '+n)+' · cells '+(+STOCK.h.toFixed(2))+' mm · '+tris.toLocaleString('en-US')+' triangles';
+}
+/* the chunks to draw: in the program frame, like the part (they turn with the table) */
+function stockItems(XF){
+  if(!STOCK.on||!STOCK.show||!STOCK.D||view.lathe) return [];
+  let M=[[1,0,0],[0,1,0],[0,0,1]], T=[0,0,0];
+  if(XF){ M=XF.R; T=XF.t; }
+  return [...STOCK.chunks.values()].map(m=>({m,ver:'s'+m.key+'.'+m.v,M,T,color:STOCK.color,alpha:1,vcol:true}));
+}
+/* ---- making the blank ---- */
+function stockAround(kind,src){
+  /* src 'part': the part model; 'path': the cutting moves (+ the tool radius) */
+  let bb=null;
+  if(src==='part'&&MODEL.pos) bb=modelBBox0();
+  const cutting=s=>s.t!=='rapid'&&!s.mach&&!(s.f>=20000)&&!noTool(s.tool);
+  if(!bb){ for(const s of SEGS){ if(!cutting(s)) continue; const t=normTool(TOOLS.get(s.tool)||defaultTool(s.tool,s.proc)), r=(t.dia||10)/2;
+      bb=boxUnion3(bb,{x0:Math.min(s.x1,s.x2)-r,y0:Math.min(s.y1,s.y2)-r,z0:Math.min(s.z1,s.z2)-r,x1:Math.max(s.x1,s.x2)+r,y1:Math.max(s.y1,s.y2)+r,z1:Math.max(s.z1,s.z2)+r}); }
+    if(src==='part'&&bb) evt('No part model loaded: the blank is made around the toolpath.','info'); }
+  if(!bb){ evt('Nothing to make the blank around: plot a program or load the part model first.','err'); setMsgTab('events'); return; }
+  const a=STOCK.allow||0, lo=[bb.x0-a,bb.y0-a,bb.z0-a], hi=[bb.x1+a,bb.y1+a,bb.z1+a];
+  if(kind==='box') STOCK.blank={kind:'box',lo,hi};
+  else {
+    const ext=[hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]];
+    let ax=STOCK.cylAxis==='x'?0:STOCK.cylAxis==='y'?1:STOCK.cylAxis==='z'?2:-1;
+    if(ax<0) ax=MODEL_CLFRAME?1:ext.indexOf(Math.min(...ext));       /* a CL / CLS part stands on the table: its axis is the table normal, Y */
+    const u=(ax+1)%3, v=(ax+2)%3, c=[0,0,0];
+    c[u]=(lo[u]+hi[u])/2; c[v]=(lo[v]+hi[v])/2;
+    if(MODEL_CLFRAME&&(STOCK.cylAxis||'auto')==='auto'){ c[u]=0; c[v]=0; }    /* turned parts: centred on the program zero (the part axis) */
+    /* the radius: the farthest point of the part (or of the cut, + the tool radius) from the axis */
+    let r=0;
+    if(src==='part'&&MODEL.pos){ const X=modelMatrix(), M=X.M, T=X.T, P=MODEL.pos;
+      for(let k=0;k<P.length;k+=3){ const q=[M[0][0]*P[k]+M[0][1]*P[k+1]+M[0][2]*P[k+2]+T[0],M[1][0]*P[k]+M[1][1]*P[k+1]+M[1][2]*P[k+2]+T[1],M[2][0]*P[k]+M[2][1]*P[k+1]+M[2][2]*P[k+2]+T[2]];
+        const d=Math.hypot(q[u]-c[u],q[v]-c[v]); if(d>r) r=d; } }
+    else for(const s of SEGS){ if(!cutting(s)) continue; const t=normTool(TOOLS.get(s.tool)||defaultTool(s.tool,s.proc)), rt=(t.dia||10)/2;
+      for(const q of [[s.x1,s.y1,s.z1],[s.x2,s.y2,s.z2]]){ const d=Math.hypot(q[u]-c[u],q[v]-c[v])+rt; if(d>r) r=d; } }
+    r+=a;
+    STOCK.blank={kind:'cyl',axis:ax,c,r,ri:Math.max(0,(STOCK.bore||0)/2),h0:lo[ax],h1:hi[ax]};
+  }
+  stockStart();
+}
+async function loadBlankFile(file){
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  if(!/^(step|stp|iges|igs|stl)$/.test(ext)){ evt(file.name+': not a STEP, IGES or STL file','err'); setMsgTab('events'); return; }
+  evt('Reading the blank '+file.name+'…','info'); setMsgTab('events');
+  try{ const buf=await file.arrayBuffer();
+    const mesh=(ext==='stl')?parseSTL(buf):(await meshStep(ext,buf,'normal')).mesh;
+    STOCK.blank={kind:'file',name:file.name,mesh,place:MODEL_CLFRAME?'cam':'file',off:[0,0,0]};
+    stockStart(); showTabName('blank');
+  }catch(err){ evt(file.name+': '+(err&&err.message||err),'err'); setMsgTab('events'); }
+}
+function stockStart(){
+  const t=performance.now();
+  if(!stockInit()) return;
+  STOCK.on=true; STOCK.show=true; STOCK.cutMs=0; STOCK.meshMs=0;
+  document.getElementById('stockOn').checked=true; document.getElementById('stockWrap').hidden=false;
+  const b=STOCK.blank, f=v=>(+v.toFixed(2)).toString(), bb=stockBlankBox();
+  evt('Blank: '+(b.kind==='box'?'block':b.kind==='cyl'?(b.ri>0?'ring':'cylinder'):b.name)+' '+f(bb.x1-bb.x0)+' × '+f(bb.y1-bb.y0)+' × '+f(bb.z1-bb.z0)+' mm; grid '+STOCK.nx+' × '+STOCK.ny+' × '+STOCK.nz+
+    ' cells of '+f(STOCK.h)+' mm ('+Math.round(performance.now()-t)+' ms). The material is removed up to the position shown.','info');
+  stockPanel(); stockKick(); fit();
+}
+function stockRemove(){ STOCK.run++; Object.assign(STOCK,{blank:null,D:null,D0:null,cut:null,chunks:new Map(),on:false});
+  document.getElementById('stockWrap').hidden=true; stockPanel(); draw(); }
+/* ---- the Blank tab ---- */
+function stockPanel(){
+  const el=document.getElementById('tab-blank'); if(!el) return;
+  const b=STOCK.blank, f=v=>(+(+v).toFixed(3)).toString(), sel=(id,opts,v)=>'<select id="'+id+'">'+opts.map(([k,t])=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+t+'</option>').join('')+'</select>';
+  let h='<div class="mdl"><div class="mdlhead">Blank and material removal</div>'+
+    '<div class="mdlrow"><button id="stkFile">Open blank file…</button> <button id="stkBoxP">Block around the part</button> <button id="stkCylP">Cylinder around the part</button>'+
+    ' <button id="stkBoxT">Block around the toolpath</button> <button id="stkCylT">Cylinder around the toolpath</button></div>'+
+    '<div class="mdlrow"><label>allowance <input type="number" id="stkAllow" class="mdlnum" step="0.5" min="0" value="'+(STOCK.allow||0)+'"> mm</label>'+
+    ' <label>cylinder axis '+sel('stkAxis',[['auto','auto'],['x','X'],['y','Y'],['z','Z']],STOCK.cylAxis||'auto')+'</label>'+
+    ' <label>bore Ø <input type="number" id="stkBore" class="mdlnum" step="1" min="0" value="'+(STOCK.bore||0)+'"> mm (ring)</label>'+
+    ' <label>detail '+sel('stkDet',[['coarse','coarse'],['normal','normal'],['fine','fine']],STOCK.detail)+'</label></div>';
+  if(b){
+    h+='<div class="mdlrow"><label class="chk"><input type="checkbox" id="stkOn2"'+(STOCK.on?' checked':'')+'> material removal</label>'+
+      ' <label>blank <input type="color" id="stkCol" value="'+STOCK.color+'"></label> <label>cut faces <input type="color" id="stkCut" value="'+STOCK.cutColor+'"></label>'+
+      ' <button id="stkRemove">Remove the blank</button></div>';
+    if(b.kind==='box') h+='<div class="mdlrow">Block from'+[0,1,2].map(i=>' <input type="number" class="mdlnum" step="1" data-blo="'+i+'" value="'+f(b.lo[i])+'">').join('')+' to'+[0,1,2].map(i=>' <input type="number" class="mdlnum" step="1" data-bhi="'+i+'" value="'+f(b.hi[i])+'">').join('')+' mm (X Y Z)</div>';
+    if(b.kind==='cyl') h+='<div class="mdlrow">Cylinder along '+'XYZ'[b.axis]+': Ø <input type="number" class="mdlnum" step="1" data-bc="d" value="'+f(2*b.r)+'"> bore Ø <input type="number" class="mdlnum" step="1" data-bc="ri" value="'+f(2*b.ri)+'"> from <input type="number" class="mdlnum" step="1" data-bc="h0" value="'+f(b.h0)+'"> to <input type="number" class="mdlnum" step="1" data-bc="h1" value="'+f(b.h1)+'"> mm</div>';
+    if(b.kind==='file') h+='<div class="mdlrow"><b id="stkName"></b> <label>placement '+sel('stkPlace',[['cam','CAM part frame (like the part model)'],['file','as in the file (zero = program zero)']],b.place)+'</label>'+
+      ' move'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" class="mdlnum" step="1" data-boff="'+i+'" value="'+f(b.off[i])+'"></label>').join('')+' mm</div>';
+  }
+  h+='<div class="mdlrow"><span class="dim" id="stockStatus"></span></div>'+
+    '<p class="dim">The material is a distance field: every feed move removes the tool (Ø, corner radius, length from the Tools tab) swept along it, '+
+    'with the tool axis of the move, and the surface is rebuilt smooth. Up to the position shown: play, step or drag the slider. Faces cut by the tool get the '+
+    '"cut faces" colour. Detail: cell size about 1/220, 1/340 or 1/500 of the blank\\u2019s longest side.</p></div>';
+  el.innerHTML=h;
+  const $=id=>document.getElementById(id);
+  $('stkFile').onclick=()=>$('blankFile').click();
+  $('stkBoxP').onclick=()=>stockAround('box','part'); $('stkCylP').onclick=()=>stockAround('cyl','part');
+  $('stkBoxT').onclick=()=>stockAround('box','path'); $('stkCylT').onclick=()=>stockAround('cyl','path');
+  $('stkAllow').onchange=e=>{ STOCK.allow=Math.max(0,+e.target.value||0); };
+  $('stkAxis').onchange=e=>{ STOCK.cylAxis=e.target.value; };
+  $('stkBore').onchange=e=>{ STOCK.bore=Math.max(0,+e.target.value||0); if(STOCK.blank&&STOCK.blank.kind==='cyl'){ STOCK.blank.ri=STOCK.bore/2; stockStart(); } };
+  $('stkDet').onchange=e=>{ STOCK.detail=e.target.value; if(STOCK.blank) stockStart(); };
+  if(!b){ stockStatus(); return; }
+  $('stkOn2').onchange=e=>{ STOCK.on=e.target.checked; $('stockOn').checked=STOCK.on; if(STOCK.on) stockKick(); draw(); stockStatus(); };
+  $('stkCol').oninput=e=>{ STOCK.color=e.target.value; };
+  $('stkCol').onchange=()=>{ stockDirtyAll(); stockKick(); };
+  $('stkCut').oninput=e=>{ STOCK.cutColor=e.target.value; };
+  $('stkCut').onchange=()=>{ stockDirtyAll(); stockKick(); };
+  $('stkRemove').onclick=stockRemove;
+  document.querySelectorAll('[data-blo],[data-bhi]').forEach(inp=>inp.onchange=()=>{ const v=parseFloat(inp.value); if(!isFinite(v)) return;
+    if(inp.dataset.blo!==undefined) b.lo[+inp.dataset.blo]=v; else b.hi[+inp.dataset.bhi]=v; stockStart(); });
+  document.querySelectorAll('[data-bc]').forEach(inp=>inp.onchange=()=>{ const v=parseFloat(inp.value); if(!isFinite(v)) return;
+    const k=inp.dataset.bc; if(k==='d') b.r=Math.max(0.5,v/2); else if(k==='ri') b.ri=Math.max(0,v/2); else b[k]=v; stockStart(); });
+  if(b.kind==='file'){ $('stkName').textContent=b.name; $('stkPlace').onchange=e=>{ b.place=e.target.value; stockStart(); };
+    document.querySelectorAll('[data-boff]').forEach(inp=>inp.onchange=()=>{ b.off[+inp.dataset.boff]=parseFloat(inp.value)||0; stockStart(); }); }
+  stockStatus();
+}
+
 /* ===================== machine simulation: the GROB machine around the part =====================
    The machine is loaded from STL / STEP files, one per moving group, all in the machine's own
    coordinate system (the "CAD frame": table centre on the table face = 0,0,0, spindle along Z).
@@ -6202,12 +6602,17 @@ function clTools(list){
   }
   TOOLS_CHANGED=true;
 }
-function setClFrame(fr){ MODEL_CLFRAME=fr||null; MODEL.drawn=''; if(MODEL.pos) collSchedule(); if(document.getElementById('mdlPlaceNow')) modelPanel(); }
+function setClFrame(fr){ const same=JSON.stringify(fr||null)===JSON.stringify(MODEL_CLFRAME); MODEL_CLFRAME=fr||null; MODEL.drawn='';
+  if(!same&&STOCK.blank&&STOCK.blank.kind==='file'&&STOCK.blank.place==='cam') setTimeout(stockStart,0); if(MODEL.pos) collSchedule(); if(document.getElementById('mdlPlaceNow')) modelPanel(); }
 document.getElementById('modelBtn').onclick=()=>document.getElementById('modelFile').click();
 document.getElementById('modelFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) loadModelFile(f); };
 document.getElementById('showModel').onchange=e=>{ MODEL.show=e.target.checked; draw(); };
 document.getElementById('machBtn').onclick=()=>document.getElementById('machFile').click();
 document.getElementById('fixBtn').onclick=()=>document.getElementById('fixFile').click();
+document.getElementById('blankBtn').onclick=()=>{ showTabName('blank'); document.getElementById('blankFile').click(); };
+document.getElementById('blankFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) loadBlankFile(f); };
+document.getElementById('stockOn').onchange=e=>{ STOCK.on=e.target.checked; const c=document.getElementById('stkOn2'); if(c) c.checked=STOCK.on; if(STOCK.on) stockKick(); draw(); stockStatus(); };
+setTimeout(stockPanel,0);
 setTimeout(()=>{ const pf=document.getElementById('tab-fix'); if(pf&&!pf.innerHTML){ pf.innerHTML='<div class="mdl">'+fixPanelHtml()+'</div>'; fixPanelWire(); } },0);
 document.getElementById('fixFile').onchange=e=>{ const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) loadFixtureFile(f); };
 document.getElementById('showFix').onchange=e=>{ FIX.show=e.target.checked; draw(); };
@@ -6228,6 +6633,7 @@ function draw(){
   const part=(PLAYPART&&SEGS[PLAYPART.k])?PLAYPART:null;
   const upto = part?part.k:(showTo<0?SEGS.length:showTo+1);
   machUpdate(part?part.k:(showTo<0?SEGS.length-1:showTo),part);
+  if(STOCK.on&&STOCK.D&&(stockTarget()!==STOCK.upto||STOCK.dirty.size)) stockKick();
   { const ci=part?part.k:(showTo<0?0:showTo); const gl=modelGL(); TOOLNOW=(!gl.none&&SEGS.length)?toolNow(ci):null; }
   modelDraw(); machAxesShow();
   const curIdx = part?part.k:(showTo<0?0:showTo);
@@ -6452,8 +6858,8 @@ cv.addEventListener('touchend',e=>{ if(!e.touches.length) tch=null;
    APP_UPDATED is the moment this version was published (UTC). build.js may replace the
    value on every deploy (see HANDOVER); it is shown in the viewer's own time zone.      */
 /* the version of this release, shown in the header next to the date */
-const APP_VERSION='3.7.1';
-const APP_UPDATED=/*@BUILD_TIME*/'2026-12-02T18:05:37Z';
+const APP_VERSION='3.8';
+const APP_UPDATED=/*@BUILD_TIME*/'2026-12-02T19:58:50Z';
 (function(){
   const el=document.getElementById('updated'); if(!el) return;
   const d=new Date(APP_UPDATED); if(isNaN(d)) { el.hidden=true; return; }
@@ -7738,7 +8144,7 @@ function buildTools(res){
         const dimsBefore=(f==='cr')?shadowDims(t):null;
         /* the lengths on screen are in the chosen unit, the model is always mm */
         const LENF=['dia','cr','cutlen','len','ic','re','sh','lf','wf','ohx','ohz','lu'];
-        if(el.type==='checkbox'){ t[f]=el.checked; STOCKVER++; collSchedule(); draw(); return; }
+        if(el.type==='checkbox'){ t[f]=el.checked; STOCKVER++; collSchedule(); stockReset(); draw(); return; }
         t[f]=(el.type==='number')
              ? (LENF.includes(f)?fromU(el.value):(parseFloat(el.value)||0))
              : el.value;
@@ -7755,7 +8161,7 @@ function buildTools(res){
           buildTools(RESULT);
         }
         if(f==='mount'){ t.shankDir=(el.value==='id')?'+z':'+x'; buildTools(RESULT); }
-        if(f==='color'||f==='hcolor') STOCKVER++; else collSchedule();
+        if(f==='color'||f==='hcolor') STOCKVER++; else { collSchedule(); stockReset(); }
         if(f==='proc'){
           const keep=t.color, keepH=t.hcolor;
           const nt=defaultTool(n,el.value); nt.color=keep; nt.hcolor=keepH;
@@ -8644,7 +9050,7 @@ function plot(){
   catch(e){ res={segs:[],msgs:[{cls:'err',line:0,text:e.message}],cutLen:0,rapidLen:0,time:0,tools:[],hash:new Map(),rp:new Map(),named:new Map(),hhq:new Map(),vlog:[],trace:[],blocks:0,nTurn:0,nMill:0,mode:process,frames:[{at:0,W:matI(),label:'—'}],toolUse:new Map(),limitedMoves:0,freeTime:0}; }
   if(res.revFeed||(res.segs||[]).some(s=>s.proc==='turn')) turnTimes(res);
   applyWaits(res);
-  RESULT=res; SEGS=res.segs; BBOX=bbox(); showTo=-1; setPathFrom(0); COLL.res=null; COLL.list=[]; collSchedule(); setTimeout(machLimits,150); setTimeout(woPanel,0);
+  RESULT=res; SEGS=res.segs; BBOX=bbox(); showTo=-1; setPathFrom(0); COLL.res=null; COLL.list=[]; collSchedule(); stockReset(); setTimeout(machLimits,150); setTimeout(woPanel,0);
   TIMES=new Array(SEGS.length); let acc=0;
   for(let i=0;i<SEGS.length;i++){ acc+=(res.W[i]||0)+(SEGS[i].dt||0); TIMES[i]=acc; }
 
