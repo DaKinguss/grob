@@ -4,8 +4,10 @@ Live: https://sosgrob.vercel.app
 
 A browser tool for GROB machining centres with a SINUMERIK 840D sl control:
 - 3D backplot of Sinumerik programs (playback, measure, DXF, tools, analytics, no right-click menu)
-- ESPRIT ListCL (`.lst`, `.cl`) and APT CLS (`.cls`) → Sinumerik program
+- ESPRIT ListCL (`.lst`, `.cl`) → Sinumerik program (GROB post of the ESPRIT sample)
+- APT CLS (`.cls`, NREC MAX-AB or NX) → GROB 550T master post (built from O1001, run on the machine)
 - 3D model (STEP, IGES, STL) shown under the toolpath, section view, collision check against the model
+- Machine simulation from STL / STEP files of the machine groups (head, swivel A, rotary B, rails)
 
 Single-file app: `src/cnc-backplot.html`. All edits are made there.
 
@@ -19,6 +21,8 @@ Single-file app: `src/cnc-backplot.html`. All edits are made there.
 | `vercel.json` | Build command, output folder `public`, security headers. |
 | `assets/` | Icon sources (SVG, 180 px PNG); the page carries them inline. |
 | `local/GROB-Backplot.bat` | Opens the source in a browser on your PC. Not protected, not to be distributed. |
+| `reference/O1001/` | The CLS master set: NREC CLS, NX CLS, NX post output, machine-run program. Not served. |
+| `tools/check-master.mjs` | `node tools/check-master.mjs`: checks the master post against `reference/O1001`. |
 | `public/` | Build output, git-ignored, the only folder Vercel serves. |
 
 ## 1. GitHub
