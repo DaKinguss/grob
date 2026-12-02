@@ -1,7 +1,171 @@
 # Sinumerik Backplot · GROB — technical handover
 
-Version 3.5 · 17 November 2026 · derived from CNC Tools 3.41 · live: https://sosgrob.vercel.app
+Version 3.7.1 · handover 2 December 2026 (3.7.1 released 2 December 2026) · derived from CNC Tools 3.41 · live: https://sosgrob.vercel.app
 Application: `src/cnc-backplot.html` (single file, same layout and build as CNC Tools)
+
+
+## 0. Handover: current state and all settings (version 3.7.1)
+
+Section 0 is the reference for the version delivered. Sections 1–47 are the history of how it got here;
+where an older section disagrees with this one (e.g. section 6, the AI endpoint, blank simulation, the
+old Z / Y travels), **section 0 wins**.
+
+### 0.1 What the app does
+
+| Area | Function |
+|---|---|
+| Backplot | Sinumerik 840D sl only: R parameters, DEF, IF/WHILE/FOR/REPEAT, GOTOF/GOTOB, TRANS/ROT/MIRROR/SCALE, CYCLE800, TRAORI, drilling cycles, subprograms. Playback (play/pause/step/run to tool change/slider/speed), Find (Ctrl+F), Measure, Section X/Y/Z, DXF export, analytics, offline line decoding. |
+| CL / CLS | ESPRIT ListCL (`.lst`, `.cl`) → GROB post of the ESPRIT sample. APT CLS (`.cls`, NREC MAX-AB or NX) → **GROB 550T master post** built from O1001 as run on the machine (section 0.4a, section 48). Plot CL and **Convert to Sinumerik**. Raw MAX-AB CLS turned like NX (blade axis → table normal); an NX CLS (MSYS) is taken as it is. |
+| Part model | STEP / IGES / STL under the toolpath; placement as in the file or on the CLS frame; Part position panel moves part + program together on the table. |
+| Fixture | Own tab. STEP / IGES / STL on the table, moves and turns with it, checked for collisions. |
+| Collision check | Exact (GJK), every move: cutting part / shank / holder against the part model and the fixture; rapid into the model. Red lines in editor + 3D, list in Messages, badge with count. |
+| Machine | GROB G550 built in (9 STL parts embedded in the page: head, Z rails, X carriage, swivel A, table B, 3 covers). Full kinematics, machine limits check, Jog panel, Operator view. |
+| Removed on purpose | Other controls, Compare / Renumber / Transform, turning, **all AI features**, blank / material-removal simulation. Do not reintroduce. |
+
+### 0.2 Interface
+
+- Tabs (right panel): **Tools · Offsets · Machine · Part model · Fixture · Feeds & ref. · Planes & colours · Variables · Analytics**.
+- View toolbar: **Views ▾** (3D, Top, Bottom, Front, Back, Left, Right, Operator), Fit, **Show ▾** (path,
+  tools, machine, machine covers, part model, fixture, colour modes…), Measure, Section, Part position,
+  Jog, **Open ▾** (part model, fixture, own machine files), mouse settings, undock.
+- Navigation: zoom at cursor, rotation around a pivot, on-screen navigation pad, touchpad gestures;
+  keyboard: arrows turn, Shift+arrows move, + / − zoom, Home = Fit. With Jog open: ← → X, ↑ ↓ Y,
+  PgUp / PgDn Z, Shift+← → B, Shift+↑ ↓ A.
+- CL bar (for a CLS): post (master / ESPRIT-style), frame (auto / table normal / as is), offset, CYCLE832 tolerance, spindle (as in the CLS / one speed).
+- Header: "Version 3.7.1 · Last update: <build time>" (Vercel stamps the build time via `build.js`).
+
+### 0.3 Machine settings (defaults in `MACH.opt`, editable in the Machine tab)
+
+| Setting | Default | Note |
+|---|---|---|
+| Head kinematics | `xz` | X and Z on the head; Z rails ride on the X carriage, stay fixed when only Z moves |
+| A axis (swivel) | −185 … +45°, A0 = −90°, direction +1 | CAD files are drawn at A −90 (table facing the spindle), B 0 |
+| B axis (table) | unlimited | about the table normal through the table centre |
+| X travel | −400 … +400 mm | assumed symmetric about the table centre (**still to confirm**) |
+| Y travel | −510 … +510 mm | |
+| Z travel | 85 … 1105 mm | spindle nose from the table face at A −90; Z home 1105 |
+| X / Y home | 0 / 310 mm | programs start at home |
+| Spindle nose in CAD | X −655, Y 0, Z 0 | HSK face |
+| A pivot | 0, 0, 5 mm | A axis along Y |
+| Interference Ø | 900 mm | part must stay within 450 mm of A and B axes |
+| Max. tool length | 465 mm | tool + shank + holder |
+| Machine drawn upright | on | |
+| Settings revision | `limVer 5` | older saved sets are migrated automatically on load |
+
+Rapid / feed limits for the cycle time (`DEFAULT_LIMITS`, Feeds & ref. tab): X 65 m/min, Y 50 m/min,
+Z 80 m/min rapid; feed max X/Y 12 m/min, Z 10 m/min; A / B rapid 7200 °/min.
+
+### 0.4 Work offsets (Offsets tab)
+
+G54 … G59, plus any G500 … G599 the program uses (G505 of the master post), each X Y Z A B, default all 0. X Y Z = program zero from the table centre on the table face
+(table axes). A B = rotary offset: the machine turns to programmed angle + offset. With an ESPRIT CL the
+G55 zero is taken from the CL machine setup (MACHINE_SHIFT). Without an explicit choice the offset of the
+first feed move is used.
+
+### 0.4a CLS master post (CL bar, `CLSET`, function `cls550`)
+
+| Setting | Default | Note |
+|---|---|---|
+| Post | GROB 550T master | alternative: the GROB post as for ESPRIT (CYCLE800 / TRAORI) |
+| Frame | auto | NX CLS (MSYS) as it is; raw MAX-AB CLS X Y Z → X, Z, −Y (as NX did) |
+| Work offset | G505 | as in the master |
+| CYCLE832 | 0.03,1,1 | tolerance editable (master: roughing 0.03) |
+| Spindle | as in the CLS | NREC's S per pass kept; "one speed" = exactly what ran on the machine (NX had dropped NREC's S1326) |
+
+Master rules (the hand corrections of O1001, applied to the post's lines, block numbers kept): G54 → G505;
+T="PWM00000n" → T="T0n"; no G_RESET, M604/M694/M692, M605/M693/M691, GROUP_BEGIN / G_TIMER / GROUP_END,
+SETMS(1), SPCON(2); M3 S… before MSG(operation); ORISON → CYCLE832; no TRAFOOF at the end. Check:
+`node tools/check-master.mjs` (reference set `reference/O1001/`, both stages identical).
+
+### 0.5 Collision check (Part model tab → Collision check)
+
+| Setting | Default |
+|---|---|
+| On | yes |
+| Tolerance | 0.05 mm |
+| Holder Ø × length | 40 × 60 mm (Ø 0 = no holder) |
+| Shank | 3 × tool radius above the cutting length |
+| Kinds reported | gouge · shank · holder · rapid into the model · tool / holder hits the fixture |
+
+Gauge length for the machine pose = tool length + shank + holder length.
+
+### 0.6 Fixture (Fixture tab, `FIX`)
+
+Placement default **on the table, its Z up** (zero = table centre on the face); alternatives *its Y up*
+or *in the CAM part frame*. Rotate X Y Z / Move X Y Z (table axes), colour `#8f7fd6`, opacity 1, show on.
+
+### 0.7 Mouse (gear icon, `MOUSE`)
+
+Invert rotation off · invert zoom off · swap buttons off · zoom at cursor **on** · rotate around pivot
+**on** · touchpad mode off · navigation pad **on** (switch under Show ▾ → navigation pad).
+
+### 0.8 What the browser keeps between visits
+
+| Store | Key | Holds |
+|---|---|---|
+| IndexedDB | `gm_machine` (store `m`, key `machine`) | machine settings (`MACH.opt`, all limits and offsets), machine on/off, own machine files if loaded |
+| localStorage | `gm_mouse` | mouse settings |
+| localStorage | `gm_panels` | positions of the Jog / Part position / Section panels |
+| localStorage | `gm_navpad` | navigation pad shown / hidden |
+| localStorage | `bp.msgsH` | height of the Messages panel |
+| localStorage | `gm_clset` | CLS post settings (post, frame, offset, CYCLE832, spindle) |
+
+Settings are **per browser**: a colleague on another PC starts from the defaults above. To reset: clear
+the site data for sosgrob.vercel.app.
+
+### 0.9 Deployment settings
+
+| Item | Value |
+|---|---|
+| Live address | https://sosgrob.vercel.app |
+| GitHub | private repository `grob-backplot`, branch `main`; every push redeploys |
+| Vercel | Framework *Other*; build `npm run build` (build.js + protect.mjs), output `public` |
+| `CNC_ALLOWED_HOSTS` | unset = `sosgrob.vercel.app` (default in `protect.mjs`); if set, comma-separated and must include `sosgrob.vercel.app` (custom domain: add it here **before** adding it in Vercel → Domains) |
+| `CNC_PROTECT=0` | emergency only: build without lock / obfuscation |
+| Security headers | `vercel.json`: CSP (self + cdn.jsdelivr.net for the STEP reader), HSTS, X-Frame-Options DENY, nosniff, no camera / mic / geolocation |
+| Node | ≥ 18; dev deps `terser`, `javascript-obfuscator` |
+| No `api/` folder | removed in 1.6 (no AI); delete it from GitHub if still present |
+| Local use | `local/GROB-Backplot.bat` opens the readable source (not protected, do not distribute) |
+
+### 0.10 Repository content (3.7.1)
+
+```
+grob-backplot/
+  src/cnc-backplot.html      the whole app (APP_VERSION 3.7.1), machine embedded
+  reference/O1001/           CLS master set: NREC CLS, NX CLS, NX post output, machine-run O1001.MPF
+  tools/check-master.mjs     checks the master post against reference/O1001
+  assets/icon.svg, assets/apple-touch-icon.png
+  local/GROB-Backplot.bat
+  build.js  protect.mjs  vercel.json  package.json  package-lock.json
+  README.md  HANDOVER.md  .gitignore  .env.example
+```
+Do not upload `node_modules/`, `public/` or `api/`. Upgrading from 3.7: replace `src/cnc-backplot.html` (and `HANDOVER.md`). From 3.6.1: replace `src/cnc-backplot.html`,
+`README.md`, `HANDOVER.md` and add the folders `reference/` and `tools/` (not served, not needed by Vercel).
+
+### 0.11 Working rules for the next changes
+
+- All edits in `src/cnc-backplot.html`; bump `APP_VERSION`, the `<meta name="version">` and the title
+  string together, and add a numbered section to this file.
+- **Every implemented function must keep working**: after any change run the full functional sweep
+  (86 checks, headless Chromium with software WebGL: examples, plot, Find, playback, views, Show switches,
+  Measure, Section, mouse, every tab, CL plot + conversion output unchanged, machine, offsets, jog,
+  part position, part model STL / STEP, fixture, collision check, undock, save, protected build), and
+  `node tools/check-master.mjs` (CLS master post unchanged).
+- Syntax / reference check before release: `new Function(script)` and ESLint `no-undef`, `no-redeclare`.
+
+### 0.12 Open items
+
+- Confirm X travel −400 … +400 against the GROB data sheet.
+- CLS master post: only one-tool programs seen so far (O1001). A CLS with several tools is written as the
+  post writes tool groups (tool change as in the master, then M9 M5, home, M0); check the first one.
+- Master ends without TRAFOOF (as run on the machine): if G_BACK_TUNNEL does not switch TRAORI off itself,
+  put TRAFOOF back before it.
+- Spindle: NREC's S per pass (default) has not run on the machine yet; "one speed" is the proven run.
+- Collisions between machine parts themselves (head / table / cradle) are not checked; the tool and holder
+  are checked against the part model and the fixture.
+- Replace the three Sinumerik examples (`GM_SAMPLES`) with GROB sample programs when available.
+- Unreachable converter branches (ISO / Okuma / Heidenhain in `convertProgram`) can be removed once the
+  CL path writes Sinumerik directly.
 
 ## 1. Scope
 
@@ -577,3 +741,93 @@ another host and a file:// copy are refused.
 - **Touchpad mode** (🖱 menu): two-finger swipe turns, Shift + two fingers moves, pinch zooms (a pinch
   always zooms, also without the mode). Touch screens keep one finger to turn, two to zoom / move.
 - Full sweep: 75 checks pass.
+
+## 44. Version 3.5.1: CLS orientation on the GROB table
+
+- Checked with O1001-Test.cls (MAX-AB, APT, blisk, 24 blades, 1,678 GOTOs): the CAM frame has the part
+  axis along Z (Z up, part standing on the table); the tool vectors lie in the CAM XY plane. The site took
+  the CLS as it is in G55, where Z is the spindle at A 0 and the table normal is Y - so the path stood at
+  90° to the model and the table (image of 18 Nov). Now the CLS's Z is the table normal by default:
+  CLS X Y Z = program X, -Z, Y (a turn of -90° about X), points, tool vectors and CIRCLE alike; then the
+  blisk lies on the table, all moves run at A 0 with B turning (4+1 on the blades), radius 97…170 mm
+  about the table axis. The CL bar has the choice **CLS Z = table normal** / **CLS as it is** (CLS only).
+- The model must be in the same zero and orientation as the CAM part (the origin as in the CAD image is
+  right); with this CLS the path lies from 0 to -64 mm below the zero, so the work offset's Y (Part
+  position up / down, or the Offsets tab) has to lift the part off the table (zero at the blade top).
+- Full sweep: 77 checks pass (CLS added).
+
+## 45. Version 3.5.2: the part model follows the CLS turn
+
+- With "CLS Z = table normal", the part model (placement Automatic) gets the same turn as the CLS
+  (CAM X Y Z → program X, −Z, Y), like an ESPRIT CL's machine setup. So the model is exported in the
+  CAM's own coordinates (the MAX-PAC part frame: origin = CAM zero, Z = blisk axis) and lands on the path
+  without any manual rotation. Checked with a test hub in CAM coordinates (axis Z, z 0…−64): it lands
+  about the program Y with y 0…−64, exactly like the O1001 path. "As in the file" still places the model
+  with its zero at the G55 zero and no turn. Full sweep passes.
+
+## 46. Version 3.6: fixture
+
+- **Open ▾ → Fixture** (STEP / IGES / STL). The fixture sits on the table and turns and moves with it.
+  Placement (Part model tab → Fixture): *on the table, its Z up* (zero = table centre on the face; the
+  default, as fixtures are usually drawn), *on the table, its Y up* (table axes), or *in the CAM part
+  frame* (like the part model). Rotate X Y Z / Move X Y Z in the table's axes, colour, opacity, open
+  another, remove; **Show ▾ → fixture** hides it. Fit takes it in.
+- The fixture is part of the collision check: the tool, shank and holder against it, on every move,
+  reported as "the tool / holder hits the fixture" (red lines, Messages, badge).
+- `curWcs()` with no position chosen now uses the offset of the first feed move (before, a CLS program
+  could give the empty offset of its first SUPA lines, so offset-dependent drawing used G54).
+- Checked: a Ø200 × 90 test fixture with G55 Y 160 lies from −160 to −70 in the program frame (table
+  face to fixture top) and clears the O1001 blisk path; with G55 Y 140 the check reports 135 lines
+  hitting the fixture. Full sweep passes.
+
+## 47. Version 3.6.1
+
+- The fixture settings have their own tab, **Fixture** (after Part model): Open fixture… when empty;
+  placement, rotate / move, colour, opacity, open another, remove when loaded. Loading a fixture opens
+  this tab. Full sweep passes (80 checks).
+
+## 48. Version 3.7: GROB 550T master post for CLS (from O1001, run on the machine)
+
+Reference set `reference/O1001/` (One slot 5x roughing, blisk 24 blades):
+`O1001-NREC.cls` (MAX-AB APT) → NX → `O1001-NX.cls` → NX GROB 550T post → `O1001-NX.MPF` → corrected by
+hand → `O1001.MPF`, run on the machine = the master.
+
+- What NX does: points and tool vectors X Y Z → X, Z, −Y (MSYS X axis 1,0,0 / Y axis 0,0,−1); the blade
+  axis becomes the table normal (program Y). The GROB 550T post writes X Y Z as in the NX CLS and A, B from
+  the tool vector with the site's GROB kinematics (A = −asin(j), B = atan2(i, k), 0…360, B=DC), all words
+  modal, 4 decimals trimmed; first point G0 X Y M8 then G1 Z F; PPRINT → MSG (upper case, no brackets).
+- Master rules = the hand corrections, applied to the post's lines (block numbers kept, as in the master):
+  G54 → **G505** (setting); `T="PWM00000n"` → **T="T0n"**; removed: G_RESET, M604/M694/M692 and
+  M605/M693/M691 (conveyor, flushing, extraction), GROUP_BEGIN / G_TIMER / GROUP_END, SETMS(1), SPCON(2);
+  **M3 S…** added before MSG(operation); ORISON → **CYCLE832(0.03,1,1)** (tolerance setting); **TRAFOOF
+  removed** at the end (G_BACK_TUNNEL and the G153 home moves run with TRAORI on, as on the machine).
+- `cls550(text,{stage,name,wo,cyc832,spindle,frame})` in the source; `tools/check-master.mjs` runs it on
+  the reference set: stage "post" = O1001-NX.MPF, stage "master" = O1001.MPF, line for line after the
+  5 header lines (the ü of one MSG is written as U, ASCII for the control).
+- Raw NREC CLS: turned like NX (frame auto: an NX CLS with MSYS stays as it is). Same coordinates and A / B
+  as from the NX CLS. Differences: the tool-length comment (Offset 40.242, NX had TLDATA 40), the operation
+  name (PARTNO), and NREC's spindle changes: NREC writes S1326 for the first pass of each depth and S2122
+  for transitions and passes 2–3; **NX dropped them, so the machine ran S2122 throughout**. CL bar
+  "S: as in the CLS" (default) keeps them; "S: one speed" gives exactly the master.
+- CL bar for CLS: post (master / ESPRIT-style), frame (auto / table normal / as is), offset (G505),
+  CYCLE832 tolerance, spindle; kept in the browser (`gm_clset`). Part model Automatic: the CAD model in
+  MAX-AB / NREC coordinates (blade axis Z) is turned like the CLS (NX: by its MSYS).
+- Interpreter: `X_HOMEPOS` / `Y_HOMEPOS` / `Z_HOMEPOS` read as the machine home (G153 X0 Y0); G153 and
+  G_BACK_TUNNEL send the machine home in the machine view; work offsets G500…G599 (G505) in the Offsets
+  tab; fix: after TRAORI the tool axis is the one A / B already stand at (the first moves of a program
+  whose A / B are set before TRAORI were drawn with the tool vertical). Checked: the plotted tool axis
+  matches the CLS vectors at all 1,108 points within 0.0001°.
+- Not yet seen: a CLS with several tools. Each tool is written as the post writes a tool group (tool change
+  block as in the master, then M9 M5, home, M0); check the first multi-tool program before running it.
+- Full sweep: 85 checks pass (CLS master checks added); protected build checked on sosgrob.vercel.app
+  over HTTPS (vercel.app is HSTS-preloaded, so the local test now uses a TLS server).
+
+## 49. Version 3.7.1: the tool in the master program, the tool as a solid
+
+- The master program calls the tool by name, `T="T01"`; the interpreter took only numeric names
+  (`T="5"`), so the plot ran with tool 0 (the default Ø10 flat end mill: no corner radius). Now
+  `T="T<n>"` and `T="PWM<n>"` are tool n; the O1001 program plots with T1, bull nose Ø12 R0.5 (the CLS
+  CUTTER / TLDATA values in the Tools tab). Other text names stay names.
+- The 3D tool was a surface of revolution without end faces (an open tube, "a sheet"). The profile is
+  now closed with the flat end face at the tip and the top face, so the tool (cutting part, shank,
+  holder) is a closed solid. Full sweep: 86 checks pass (tool check added); check-master identical.
