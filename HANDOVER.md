@@ -1,13 +1,13 @@
 # Sinumerik Backplot · GROB — technical handover
 
-Version 3.7.1 · handover 2 December 2026 (3.7.1 released 2 December 2026) · derived from CNC Tools 3.41 · live: https://sosgrob.vercel.app
+Version 3.8 · handover 2 December 2026 (3.8 released 2 December 2026) · derived from CNC Tools 3.41 · live: https://sosgrob.vercel.app
 Application: `src/cnc-backplot.html` (single file, same layout and build as CNC Tools)
 
 
-## 0. Handover: current state and all settings (version 3.7.1)
+## 0. Handover: current state and all settings (version 3.8)
 
-Section 0 is the reference for the version delivered. Sections 1–47 are the history of how it got here;
-where an older section disagrees with this one (e.g. section 6, the AI endpoint, blank simulation, the
+Section 0 is the reference for the version delivered. Sections 1–50 are the history of how it got here;
+where an older section disagrees with this one (e.g. section 6, the AI endpoint, the voxel blank of 1.5, the
 old Z / Y travels), **section 0 wins**.
 
 ### 0.1 What the app does
@@ -19,20 +19,21 @@ old Z / Y travels), **section 0 wins**.
 | Part model | STEP / IGES / STL under the toolpath; placement as in the file or on the CLS frame; Part position panel moves part + program together on the table. |
 | Fixture | Own tab. STEP / IGES / STL on the table, moves and turns with it, checked for collisions. |
 | Collision check | Exact (GJK), every move: cutting part / shank / holder against the part model and the fixture; rapid into the model. Red lines in editor + 3D, list in Messages, badge with count. |
+| Blank / material removal | Own tab (section 50). Block or cylinder / ring around the part or the toolpath, or a STEP / IGES / STL blank. Distance-field engine: smooth cut surfaces (not cubes), cut faces in their own colour, follows playback, slider and jumps. |
 | Machine | GROB G550 built in (9 STL parts embedded in the page: head, Z rails, X carriage, swivel A, table B, 3 covers). Full kinematics, machine limits check, Jog panel, Operator view. |
-| Removed on purpose | Other controls, Compare / Renumber / Transform, turning, **all AI features**, blank / material-removal simulation. Do not reintroduce. |
+| Removed on purpose | Other controls, Compare / Renumber / Transform, turning, **all AI features**, the old voxel (cube) blank of 1.5. Do not reintroduce. |
 
 ### 0.2 Interface
 
-- Tabs (right panel): **Tools · Offsets · Machine · Part model · Fixture · Feeds & ref. · Planes & colours · Variables · Analytics**.
+- Tabs (right panel): **Tools · Offsets · Machine · Part model · Fixture · Blank · Feeds & ref. · Planes & colours · Variables · Analytics**.
 - View toolbar: **Views ▾** (3D, Top, Bottom, Front, Back, Left, Right, Operator), Fit, **Show ▾** (path,
   tools, machine, machine covers, part model, fixture, colour modes…), Measure, Section, Part position,
-  Jog, **Open ▾** (part model, fixture, own machine files), mouse settings, undock.
+  Jog, **Open ▾** (part model, fixture, blank, own machine files), mouse settings, undock.
 - Navigation: zoom at cursor, rotation around a pivot, on-screen navigation pad, touchpad gestures;
   keyboard: arrows turn, Shift+arrows move, + / − zoom, Home = Fit. With Jog open: ← → X, ↑ ↓ Y,
   PgUp / PgDn Z, Shift+← → B, Shift+↑ ↓ A.
 - CL bar (for a CLS): post (master / ESPRIT-style), frame (auto / table normal / as is), offset, CYCLE832 tolerance, spindle (as in the CLS / one speed).
-- Header: "Version 3.7.1 · Last update: <build time>" (Vercel stamps the build time via `build.js`).
+- Header: "Version 3.8 · Last update: <build time>" (Vercel stamps the build time via `build.js`).
 
 ### 0.3 Machine settings (defaults in `MACH.opt`, editable in the Machine tab)
 
@@ -127,11 +128,11 @@ the site data for sosgrob.vercel.app.
 | No `api/` folder | removed in 1.6 (no AI); delete it from GitHub if still present |
 | Local use | `local/GROB-Backplot.bat` opens the readable source (not protected, do not distribute) |
 
-### 0.10 Repository content (3.7.1)
+### 0.10 Repository content (3.8)
 
 ```
 grob-backplot/
-  src/cnc-backplot.html      the whole app (APP_VERSION 3.7.1), machine embedded
+  src/cnc-backplot.html      the whole app (APP_VERSION 3.8), machine embedded
   reference/O1001/           CLS master set: NREC CLS, NX CLS, NX post output, machine-run O1001.MPF
   tools/check-master.mjs     checks the master post against reference/O1001
   assets/icon.svg, assets/apple-touch-icon.png
@@ -139,7 +140,7 @@ grob-backplot/
   build.js  protect.mjs  vercel.json  package.json  package-lock.json
   README.md  HANDOVER.md  .gitignore  .env.example
 ```
-Do not upload `node_modules/`, `public/` or `api/`. Upgrading from 3.7: replace `src/cnc-backplot.html` (and `HANDOVER.md`). From 3.6.1: replace `src/cnc-backplot.html`,
+Do not upload `node_modules/`, `public/` or `api/`. Upgrading from 3.7.1: replace `src/cnc-backplot.html`, `README.md` and `HANDOVER.md`. From 3.6.1: replace `src/cnc-backplot.html`,
 `README.md`, `HANDOVER.md` and add the folders `reference/` and `tools/` (not served, not needed by Vercel).
 
 ### 0.11 Working rules for the next changes
@@ -831,3 +832,35 @@ hand → `O1001.MPF`, run on the machine = the master.
 - The 3D tool was a surface of revolution without end faces (an open tube, "a sheet"). The profile is
   now closed with the flat end face at the tip and the top face, so the tool (cutting part, shank,
   holder) is a closed solid. Full sweep: 86 checks pass (tool check added); check-master identical.
+
+## 50. Version 3.8: blank and 3D material removal (new engine)
+
+The 1.5 blank was removed in 1.6 because of how it looked (small cubes). 3.8 brings the blank back with a
+different engine, the way CAM simulators work:
+
+- **Material as a distance field.** A grid over the blank stores, near the surface only (a band of
+  ±2.5 cells, Int8), the signed distance to the surface. Detail: coarse / normal / fine = 220 / 340 / 500
+  cells on the longest side (normal ≈ 0.5–0.8 mm cells), capped at 60 M cells.
+- **Exact removal per move.** Each feed move removes the volume swept by the tool solid (flat, bull nose,
+  ball: rounded cylinder; drill / chamfer: their profile), with the tool axis of the move; 5-axis moves are
+  split every 0.5°. The distance to the swept tool is found exactly (a lower and an upper bound skip most
+  cells; the rest use a golden-section search along the move). Rapids and machine moves do not cut.
+- **Smooth surface.** Surface nets per 24-cell chunk, normals from the field gradient, closed (watertight)
+  mesh; only the chunks a move touched are rebuilt. Cut faces get their own colour (default gold) so the
+  machined areas stand out; blank and cut colours in the Blank tab.
+- **Follows the simulation.** Playback removes material frame by frame; slider / step / jump back
+  rebuilds from the blank. Catching up runs in the background (the view refreshes about every 0.7 s).
+  A new plot or a tool change in the Tools table restarts from the blank. The blank turns with the table
+  in the machine view, like the part.
+- **Blank tab.** Open blank file (STEP / IGES / STL; placement on the CAM / CLS part frame like the part
+  model, or as in the file, plus an offset); Block / Cylinder around the part or around the toolpath
+  (cutting moves + tool radius; positioning moves at ≥ 20 000 mm/min ignored); allowance; cylinder axis
+  (auto = table normal Y for a CLS part, centred on the part axis, else the shortest side); bore Ø for a
+  ring; editable block corners / cylinder Ø, bore, length; detail; on / off; remove. Also Open ▾ →
+  Blank…, and Show ▾ → blank / material removal.
+- **Speed (this container, software graphics):** basic example 5 333 moves, normal detail: removal 12 s,
+  surface 4 s; blisk O1001 (1 116 moves, ring Ø278 / Ø60): 1.3 s. On a real graphics card the view keeps up.
+- Renderer: per-vertex colour attribute (`c`, uniform `vc`) used only by the blank chunks.
+- Tests: `stocktest.py` / `stockshot.py` (box + cylinder on the basic example, scrub back to 50 %, ring on the
+  blisk CLS, remove); full sweep 86 checks pass; check-master identical; protected build tested on HTTPS.
+

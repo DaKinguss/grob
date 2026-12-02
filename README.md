@@ -7,6 +7,7 @@ A browser tool for GROB machining centres with a SINUMERIK 840D sl control:
 - ESPRIT ListCL (`.lst`, `.cl`) → Sinumerik program (GROB post of the ESPRIT sample)
 - APT CLS (`.cls`, NREC MAX-AB or NX) → GROB 550T master post (built from O1001, run on the machine)
 - 3D model (STEP, IGES, STL) shown under the toolpath, section view, collision check against the model
+- Blank (block, cylinder / ring, or STEP / IGES / STL) with smooth 3D material removal along the program
 - Machine simulation from STL / STEP files of the machine groups (head, swivel A, rotary B, rails)
 
 Single-file app: `src/cnc-backplot.html`. All edits are made there.
