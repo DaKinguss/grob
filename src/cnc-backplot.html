@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Sinumerik Backplot · GROB, version 3.8 (derived from CNC Tools 3.41)
+  Sinumerik Backplot · GROB, version 3.8.2 (derived from CNC Tools 3.41)
   Copyright (c) 2026 Engineering Projects Europe.
   All rights reserved.
 
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="theme-color" content="#14171b">
 <meta name="application-name" content="Sinumerik Backplot">
-<meta name="version" content="3.8">
+<meta name="version" content="3.8.2">
 <style>
 :root{
   --graphite:#15181c;
@@ -285,7 +285,8 @@ body.light .ht,body.light .hax{color:#8a5300}body.light .hvar{color:#a3246b}
 #collCount.collok{color:var(--dim);font-weight:400}
 .mdl .mdlhead{font-weight:600;color:var(--text);margin:10px 0 6px;padding-top:8px;border-top:1px solid var(--edge)}
 .mdl{padding:10px 12px;font-size:13px}
-.mdl .mdlrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:9px}
+.mdl .mdlrow .xfl{display:inline-block;min-width:68px;font-weight:600}
+.mdlrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:9px}
 .mdl .mdlnum{width:64px}
 .mdl .gap{width:14px}
 .mdl .dim{color:var(--dim)}
@@ -5091,16 +5092,32 @@ const STOCK={on:false,show:true,blank:null,color:'#9aa6b2',cutColor:'#d9b44a',de
 const STOCK_DETAIL={coarse:220,normal:340,fine:500};
 const STOCK_CS=24;                                   /* chunk size in cells */
 /* ---- the blank: {kind:'box'|'cyl'|'file', ...} in the program frame ---- */
+/* the user's translate / rotate of the blank: turned about the centre of the blank as made, then moved */
+function stockXf(){
+  const b=STOCK.blank, off=b.off||[0,0,0], rot=b.rot||[0,0,0];
+  const mm=(A,C)=>A.map(r=>[0,1,2].map(j=>r[0]*C[0][j]+r[1]*C[1][j]+r[2]*C[2][j]));
+  const rx=rot[0]*D2R, ry=rot[1]*D2R, rz=rot[2]*D2R;
+  const R=mm([[Math.cos(rz),-Math.sin(rz),0],[Math.sin(rz),Math.cos(rz),0],[0,0,1]],mm([[Math.cos(ry),0,Math.sin(ry)],[0,1,0],[-Math.sin(ry),0,Math.cos(ry)]],[[1,0,0],[0,Math.cos(rx),-Math.sin(rx)],[0,Math.sin(rx),Math.cos(rx)]]));
+  const bb=stockBaseBox(), C=[(bb.x0+bb.x1)/2,(bb.y0+bb.y1)/2,(bb.z0+bb.z1)/2];
+  const t=[0,1,2].map(i=>C[i]+off[i]-(R[i][0]*C[0]+R[i][1]*C[1]+R[i][2]*C[2]));
+  return {R,t,C,off,id:!rot.some(v=>v)&&!off.some(v=>v)};
+}
 function stockBlankBox(){
+  const b=STOCK.blank; if(!b) return null;
+  const X=stockXf(); return X.id?stockBaseBox():xBox(stockBaseBox(),{R:X.R,t:X.t});
+}
+function stockBaseBox(){
   const b=STOCK.blank; if(!b) return null;
   if(b.kind==='box') return {x0:b.lo[0],y0:b.lo[1],z0:b.lo[2],x1:b.hi[0],y1:b.hi[1],z1:b.hi[2]};
   if(b.kind==='cyl'){ const r=b.r, c=b.c, ax=b.axis, lo=[c[0]-r,c[1]-r,c[2]-r], hi=[c[0]+r,c[1]+r,c[2]+r]; lo[ax]=b.h0; hi[ax]=b.h1;
     return {x0:lo[0],y0:lo[1],z0:lo[2],x1:hi[0],y1:hi[1],z1:hi[2]}; }
-  if(b.kind==='file'){ const X=stockFileXf(); return xBox(b.mesh.bb,{R:X.M,t:X.T}); }
+  if(b.kind==='file'){ const X=stockFileXf0(); return xBox(b.mesh.bb,{R:X.M,t:X.T}); }
   return null;
 }
-/* signed distance of the analytic blanks */
-function stockBlankSd(x,y,z){
+/* signed distance of the analytic blanks (the point taken back through the user's turn and move) */
+function stockBlankSd(x,y,z,X){
+  if(X&&!X.id){ const R=X.R, dx=x-X.t[0], dy=y-X.t[1], dz=z-X.t[2];
+    x=R[0][0]*dx+R[1][0]*dy+R[2][0]*dz; y=R[0][1]*dx+R[1][1]*dy+R[2][1]*dz; z=R[0][2]*dx+R[1][2]*dy+R[2][2]*dz; }
   const b=STOCK.blank;
   if(b.kind==='box'){
     const qx=Math.abs(x-(b.lo[0]+b.hi[0])/2)-(b.hi[0]-b.lo[0])/2, qy=Math.abs(y-(b.lo[1]+b.hi[1])/2)-(b.hi[1]-b.lo[1])/2, qz=Math.abs(z-(b.lo[2]+b.hi[2])/2)-(b.hi[2]-b.lo[2])/2;
@@ -5127,18 +5144,23 @@ function stockInit(){
   STOCK.D=new Int8Array(N); STOCK.cut=new Uint8Array(N);
   const {nx,ny,nz,o,band}=STOCK, s=127/band;
   if(STOCK.blank.kind==='file') stockInitMesh();
-  else for(let k=0;k<nz;k++){ const z=o[2]+k*h; for(let j=0;j<ny;j++){ const y=o[1]+j*h; let idx=nx*(j+ny*k);
-      for(let i=0;i<nx;i++,idx++){ const d=stockBlankSd(o[0]+i*h,y,z); STOCK.D[idx]=d>=band?127:d<=-band?-127:Math.round(d*s); } } }
+  else { const X=stockXf(); for(let k=0;k<nz;k++){ const z=o[2]+k*h; for(let j=0;j<ny;j++){ const y=o[1]+j*h; let idx=nx*(j+ny*k);
+      for(let i=0;i<nx;i++,idx++){ const d=stockBlankSd(o[0]+i*h,y,z,X); STOCK.D[idx]=d>=band?127:d<=-band?-127:Math.round(d*s); } } } }
   STOCK.D0=STOCK.D.slice(); STOCK.upto=0; STOCK.chunks=new Map(); stockDirtyAll(); STOCK.ver++;
   return true;
 }
 /* a blank file: inside / outside by rays along the grid's Y through each (x, z) column, distance to
    the triangles near the surface */
-function stockFileXf(){
+function stockFileXf0(){
   const b=STOCK.blank, R0=b.place==='cam'&&MODEL_CLFRAME?MODEL_CLFRAME.R:null;
   let M=[[1,0,0],[0,1,0],[0,0,1]], T=[0,0,0];
   if(R0){ M=[[R0[0][0],R0[1][0],R0[2][0]],[R0[0][1],R0[1][1],R0[2][1]],[R0[0][2],R0[1][2],R0[2][2]]]; T=MODEL_CLFRAME.t.slice(); }
-  return {M,T:[T[0]+b.off[0],T[1]+b.off[1],T[2]+b.off[2]]};
+  return {M,T};
+}
+function stockFileXf(){   /* placement, then the user's turn about the centre and move */
+  const A=stockFileXf0(), X=stockXf(), R=X.R;
+  const M=R.map(r=>[0,1,2].map(j=>r[0]*A.M[0][j]+r[1]*A.M[1][j]+r[2]*A.M[2][j]));
+  return {M,T:[0,1,2].map(i=>R[i][0]*A.T[0]+R[i][1]*A.T[1]+R[i][2]*A.T[2]+X.t[i])};
 }
 function stockInitMesh(){
   const {nx,ny,nz,o,h,band}=STOCK, D=STOCK.D, m=STOCK.blank.mesh, X=stockFileXf(), M=X.M, T=X.T, s=127/band;
@@ -5304,9 +5326,14 @@ function stockMeshChunk(ci,cj,ck){
 function stockReset(){ if(!STOCK.D) return; STOCK.run++; STOCK.D.set(STOCK.D0); STOCK.cut.fill(0); STOCK.upto=0; stockDirtyAll(); stockKick(); }
 function stockTarget(){ if(!SEGS.length) return 0; if(PLAYPART&&SEGS[PLAYPART.k]) return PLAYPART.k; return showTo<0?SEGS.length:Math.min(SEGS.length,showTo+1); }
 let STOCK_RAF=0;
-function stockKick(){ if(STOCK_RAF||!STOCK.on||!STOCK.D) return;
+function stockKick(){
+  /* a request left waiting in a window the browser holds back (e.g. undocking during a run) is dropped after 0.5 s */
+  if(STOCK_RAF&&performance.now()-(STOCK.kickAt||0)>500) STOCK_RAF=0;
+  if(STOCK_RAF||!STOCK.on||!STOCK.D) return; STOCK.kickAt=performance.now();
   /* during playback the removal goes with the frames; catching up (a jump, a new blank) it runs as fast as it can */
-  STOCK_RAF=PLAYPART?requestAnimationFrame(stockStep):setTimeout(stockStep,0); }
+  /* undocked: the clock of the simulation window (the main window may be behind it and slowed down by the browser) */
+  const w=(typeof SIMWIN!=='undefined'&&SIMWIN&&!SIMWIN.closed)?SIMWIN:window;
+  STOCK_RAF=PLAYPART?w.requestAnimationFrame(stockStep):w.setTimeout(stockStep,0); }
 function stockColours(){ const rgb=h=>[0,2,4].map(i=>parseInt(h.replace('#','').substr(i,2),16)/255); STOCK.blankRGB=rgb(STOCK.color); STOCK.cutRGB=rgb(STOCK.cutColor); }
 function stockStep(){
   STOCK_RAF=0;
@@ -5368,7 +5395,7 @@ function stockAround(kind,src){
     if(src==='part'&&bb) evt('No part model loaded: the blank is made around the toolpath.','info'); }
   if(!bb){ evt('Nothing to make the blank around: plot a program or load the part model first.','err'); setMsgTab('events'); return; }
   const a=STOCK.allow||0, lo=[bb.x0-a,bb.y0-a,bb.z0-a], hi=[bb.x1+a,bb.y1+a,bb.z1+a];
-  if(kind==='box') STOCK.blank={kind:'box',lo,hi};
+  if(kind==='box') STOCK.blank={kind:'box',lo,hi,off:[0,0,0],rot:[0,0,0]};
   else {
     const ext=[hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]];
     let ax=STOCK.cylAxis==='x'?0:STOCK.cylAxis==='y'?1:STOCK.cylAxis==='z'?2:-1;
@@ -5384,7 +5411,7 @@ function stockAround(kind,src){
     else for(const s of SEGS){ if(!cutting(s)) continue; const t=normTool(TOOLS.get(s.tool)||defaultTool(s.tool,s.proc)), rt=(t.dia||10)/2;
       for(const q of [[s.x1,s.y1,s.z1],[s.x2,s.y2,s.z2]]){ const d=Math.hypot(q[u]-c[u],q[v]-c[v])+rt; if(d>r) r=d; } }
     r+=a;
-    STOCK.blank={kind:'cyl',axis:ax,c,r,ri:Math.max(0,(STOCK.bore||0)/2),h0:lo[ax],h1:hi[ax]};
+    STOCK.blank={kind:'cyl',axis:ax,c,r,ri:Math.max(0,(STOCK.bore||0)/2),h0:lo[ax],h1:hi[ax],off:[0,0,0],rot:[0,0,0]};
   }
   stockStart();
 }
@@ -5394,7 +5421,12 @@ async function loadBlankFile(file){
   evt('Reading the blank '+file.name+'…','info'); setMsgTab('events');
   try{ const buf=await file.arrayBuffer();
     const mesh=(ext==='stl')?parseSTL(buf):(await meshStep(ext,buf,'normal')).mesh;
-    STOCK.blank={kind:'file',name:file.name,mesh,place:MODEL_CLFRAME?'cam':'file',off:[0,0,0]};
+    /* a blank must be a closed solid: open edges make inside / outside uncertain */
+    { const E=new Map(), P=mesh.pos, key=i=>Math.round(P[3*i]*1e4)+','+Math.round(P[3*i+1]*1e4)+','+Math.round(P[3*i+2]*1e4);
+      for(let t=0;t<mesh.tris;t++){ const k=[key(3*t),key(3*t+1),key(3*t+2)]; for(let e=0;e<3;e++){ const a=k[e], b=k[(e+1)%3], kk=a<b?a+'|'+b:b+'|'+a; E.set(kk,(E.get(kk)||0)+1); } }
+      let open=0; for(const c of E.values()) if(c===1) open++;
+      if(open) evt(file.name+': the blank is not closed ('+open+' open edges); the material may come out wrong. Export it as a solid.','warn'); }
+    STOCK.blank={kind:'file',name:file.name,mesh,place:MODEL_CLFRAME?'cam':'file',off:[0,0,0],rot:[0,0,0]};
     stockStart(); showTabName('blank');
   }catch(err){ evt(file.name+': '+(err&&err.message||err),'err'); setMsgTab('events'); }
 }
@@ -5406,7 +5438,7 @@ function stockStart(){
   const b=STOCK.blank, f=v=>(+v.toFixed(2)).toString(), bb=stockBlankBox();
   evt('Blank: '+(b.kind==='box'?'block':b.kind==='cyl'?(b.ri>0?'ring':'cylinder'):b.name)+' '+f(bb.x1-bb.x0)+' × '+f(bb.y1-bb.y0)+' × '+f(bb.z1-bb.z0)+' mm; grid '+STOCK.nx+' × '+STOCK.ny+' × '+STOCK.nz+
     ' cells of '+f(STOCK.h)+' mm ('+Math.round(performance.now()-t)+' ms). The material is removed up to the position shown.','info');
-  stockPanel(); stockKick(); fit();
+  setTimeout(stockPanel,0); stockKick(); fit();   /* the panel is redrawn after the change event that called this */
 }
 function stockRemove(){ STOCK.run++; Object.assign(STOCK,{blank:null,D:null,D0:null,cut:null,chunks:new Map(),on:false});
   document.getElementById('stockWrap').hidden=true; stockPanel(); draw(); }
@@ -5427,8 +5459,10 @@ function stockPanel(){
       ' <button id="stkRemove">Remove the blank</button></div>';
     if(b.kind==='box') h+='<div class="mdlrow">Block from'+[0,1,2].map(i=>' <input type="number" class="mdlnum" step="1" data-blo="'+i+'" value="'+f(b.lo[i])+'">').join('')+' to'+[0,1,2].map(i=>' <input type="number" class="mdlnum" step="1" data-bhi="'+i+'" value="'+f(b.hi[i])+'">').join('')+' mm (X Y Z)</div>';
     if(b.kind==='cyl') h+='<div class="mdlrow">Cylinder along '+'XYZ'[b.axis]+': Ø <input type="number" class="mdlnum" step="1" data-bc="d" value="'+f(2*b.r)+'"> bore Ø <input type="number" class="mdlnum" step="1" data-bc="ri" value="'+f(2*b.ri)+'"> from <input type="number" class="mdlnum" step="1" data-bc="h0" value="'+f(b.h0)+'"> to <input type="number" class="mdlnum" step="1" data-bc="h1" value="'+f(b.h1)+'"> mm</div>';
-    if(b.kind==='file') h+='<div class="mdlrow"><b id="stkName"></b> <label>placement '+sel('stkPlace',[['cam','CAM part frame (like the part model)'],['file','as in the file (zero = program zero)']],b.place)+'</label>'+
-      ' move'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" class="mdlnum" step="1" data-boff="'+i+'" value="'+f(b.off[i])+'"></label>').join('')+' mm</div>';
+    if(b.kind==='file') h+='<div class="mdlrow"><b id="stkName"></b> <label>placement '+sel('stkPlace',[['cam','CAM part frame (like the part model)'],['file','as in the file (zero = program zero)']],b.place)+'</label></div>';
+    b.off=b.off||[0,0,0]; b.rot=b.rot||[0,0,0];
+    h+='<div class="mdlrow"><span class="xfl">Translate</span>'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" class="mdlnum" step="1" data-boff="'+i+'" value="'+f(b.off[i])+'"></label>').join('')+' mm</div>'+
+      '<div class="mdlrow"><span class="xfl">Rotate</span>'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" class="mdlnum" step="90" data-brot="'+i+'" value="'+f(b.rot[i])+'"></label>').join('')+' ° <span class="dim">about the blank\u2019s centre</span></div>';
   }
   h+='<div class="mdlrow"><span class="dim" id="stockStatus"></span></div>'+
     '<p class="dim">The material is a distance field: every feed move removes the tool (Ø, corner radius, length from the Tools tab) swept along it, '+
@@ -5454,8 +5488,9 @@ function stockPanel(){
     if(inp.dataset.blo!==undefined) b.lo[+inp.dataset.blo]=v; else b.hi[+inp.dataset.bhi]=v; stockStart(); });
   document.querySelectorAll('[data-bc]').forEach(inp=>inp.onchange=()=>{ const v=parseFloat(inp.value); if(!isFinite(v)) return;
     const k=inp.dataset.bc; if(k==='d') b.r=Math.max(0.5,v/2); else if(k==='ri') b.ri=Math.max(0,v/2); else b[k]=v; stockStart(); });
-  if(b.kind==='file'){ $('stkName').textContent=b.name; $('stkPlace').onchange=e=>{ b.place=e.target.value; stockStart(); };
-    document.querySelectorAll('[data-boff]').forEach(inp=>inp.onchange=()=>{ b.off[+inp.dataset.boff]=parseFloat(inp.value)||0; stockStart(); }); }
+  if(b.kind==='file'){ $('stkName').textContent=b.name; $('stkPlace').onchange=e=>{ b.place=e.target.value; stockStart(); }; }
+  document.querySelectorAll('[data-boff]').forEach(inp=>inp.onchange=()=>{ b.off[+inp.dataset.boff]=parseFloat(inp.value)||0; stockStart(); });
+  document.querySelectorAll('[data-brot]').forEach(inp=>inp.onchange=()=>{ b.rot[+inp.dataset.brot]=parseFloat(inp.value)||0; stockStart(); });
   stockStatus();
 }
 
@@ -6028,11 +6063,11 @@ function fixPanelHtml(){
   h+='<div class="mdlrow"><b id="fixName"></b> <span class="dim">'+FIX.tris.toLocaleString('en-US')+' triangles · '+f(b.x1-b.x0)+' × '+f(b.y1-b.y0)+' × '+f(b.z1-b.z0)+' mm</span></div>'+
     '<div class="mdlrow"><label>Placement <select id="fixPlace"><option value="tableZ">On the table, its Z up (zero = table centre on the face)</option>'+
     '<option value="tableY">On the table, its Y up (table axes)</option><option value="cam">In the CAM part frame (like the part model)</option></select></label></div>'+
-    '<div class="mdlrow">Rotate'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="90" class="mdlnum" data-fr="'+i+'" value="'+FIX.rot[i]+'"></label>').join('')+' °'+
-    '<span class="gap"></span>Move'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="1" class="mdlnum" data-fo="'+i+'" value="'+FIX.off[i]+'"></label>').join('')+' mm</div>'+
+    '<div class="mdlrow"><span class="xfl">Translate</span>'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="1" class="mdlnum" data-fo="'+i+'" value="'+FIX.off[i]+'"></label>').join('')+' mm</div>'+
+    '<div class="mdlrow"><span class="xfl">Rotate</span>'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="90" class="mdlnum" data-fr="'+i+'" value="'+FIX.rot[i]+'"></label>').join('')+' °</div>'+
     '<div class="mdlrow"><label>Colour <input type="color" id="fixColor" value="'+FIX.color+'"></label> <label>Opacity <input type="range" id="fixAlpha" min="0.15" max="1" step="0.05" value="'+FIX.alpha+'"></label>'+
     ' <button id="fixOpen2">Open another…</button> <button id="fixRemove">Remove</button></div>'+
-    '<p class="dim">Move / rotate are in the table\u2019s axes (Y up from the table face at A 0, X along the A axis). The part sits on it through the work offset (Offsets tab, Y = height of the part zero above the table face).</p>';
+    '<p class="dim">Translate / rotate are in the table\u2019s axes (Y up from the table face at A 0, X along the A axis). The part sits on it through the work offset (Offsets tab, Y = height of the part zero above the table face).</p>';
   return h;
 }
 function fixPanelWire(){
@@ -6069,8 +6104,8 @@ function modelPanel0(){
       '<option value="auto">Automatic: CAM part frame when the program comes from a CL / CLS</option>'+
       '<option value="file">As in the file (model zero = G55 zero)</option></select></label>'+
       ' <span class="dim" id="mdlPlaceNow"></span></div>'+
-    '<div class="mdlrow">Rotate'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="90" class="mdlnum" data-r="'+i+'" value="'+MODEL.rot[i]+'"></label>').join('')+' °'+
-      '<span class="gap"></span>Move'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="1" class="mdlnum" data-o="'+i+'" value="'+MODEL.off[i]+'"></label>').join('')+' mm</div>'+
+    '<div class="mdlrow"><span class="xfl">Translate</span>'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="1" class="mdlnum" data-o="'+i+'" value="'+MODEL.off[i]+'"></label>').join('')+' mm</div>'+
+    '<div class="mdlrow"><span class="xfl">Rotate</span>'+['X','Y','Z'].map((a,i)=>' <label>'+a+' <input type="number" step="90" class="mdlnum" data-r="'+i+'" value="'+MODEL.rot[i]+'"></label>').join('')+' °</div>'+
     '<div class="mdlrow"><label>Opacity <input type="range" id="mdlAlpha" min="0.15" max="1" step="0.05" value="'+MODEL.alpha+'"></label>'+
       ' <label>Colour <input type="color" id="mdlColor" value="'+MODEL.color+'"></label>'+
       ' <label class="chk"><input type="checkbox" id="mdlEdges"'+(MODEL.edges?' checked':'')+'> edges</label>'+
@@ -6858,8 +6893,8 @@ cv.addEventListener('touchend',e=>{ if(!e.touches.length) tch=null;
    APP_UPDATED is the moment this version was published (UTC). build.js may replace the
    value on every deploy (see HANDOVER); it is shown in the viewer's own time zone.      */
 /* the version of this release, shown in the header next to the date */
-const APP_VERSION='3.8';
-const APP_UPDATED=/*@BUILD_TIME*/'2026-12-02T19:58:50Z';
+const APP_VERSION='3.8.2';
+const APP_UPDATED=/*@BUILD_TIME*/'2026-12-02T20:21:21Z';
 (function(){
   const el=document.getElementById('updated'); if(!el) return;
   const d=new Date(APP_UPDATED); if(isNaN(d)) { el.hidden=true; return; }
