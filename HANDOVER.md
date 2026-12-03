@@ -1,12 +1,12 @@
 # Sinumerik Backplot · GROB — technical handover
 
-Version 3.8 · handover 2 December 2026 (3.8 released 2 December 2026) · derived from CNC Tools 3.41 · live: https://sosgrob.vercel.app
+Version 3.8.2 · handover 2 December 2026 (3.8.2 released 2 December 2026) · derived from CNC Tools 3.41 · live: https://sosgrob.vercel.app
 Application: `src/cnc-backplot.html` (single file, same layout and build as CNC Tools)
 
 
-## 0. Handover: current state and all settings (version 3.8)
+## 0. Handover: current state and all settings (version 3.8.2)
 
-Section 0 is the reference for the version delivered. Sections 1–50 are the history of how it got here;
+Section 0 is the reference for the version delivered. Sections 1–52 are the history of how it got here;
 where an older section disagrees with this one (e.g. section 6, the AI endpoint, the voxel blank of 1.5, the
 old Z / Y travels), **section 0 wins**.
 
@@ -33,7 +33,7 @@ old Z / Y travels), **section 0 wins**.
   keyboard: arrows turn, Shift+arrows move, + / − zoom, Home = Fit. With Jog open: ← → X, ↑ ↓ Y,
   PgUp / PgDn Z, Shift+← → B, Shift+↑ ↓ A.
 - CL bar (for a CLS): post (master / ESPRIT-style), frame (auto / table normal / as is), offset, CYCLE832 tolerance, spindle (as in the CLS / one speed).
-- Header: "Version 3.8 · Last update: <build time>" (Vercel stamps the build time via `build.js`).
+- Header: "Version 3.8.2 · Last update: <build time>" (Vercel stamps the build time via `build.js`).
 
 ### 0.3 Machine settings (defaults in `MACH.opt`, editable in the Machine tab)
 
@@ -128,11 +128,11 @@ the site data for sosgrob.vercel.app.
 | No `api/` folder | removed in 1.6 (no AI); delete it from GitHub if still present |
 | Local use | `local/GROB-Backplot.bat` opens the readable source (not protected, do not distribute) |
 
-### 0.10 Repository content (3.8)
+### 0.10 Repository content (3.8.2)
 
 ```
 grob-backplot/
-  src/cnc-backplot.html      the whole app (APP_VERSION 3.8), machine embedded
+  src/cnc-backplot.html      the whole app (APP_VERSION 3.8.2), machine embedded
   reference/O1001/           CLS master set: NREC CLS, NX CLS, NX post output, machine-run O1001.MPF
   tools/check-master.mjs     checks the master post against reference/O1001
   assets/icon.svg, assets/apple-touch-icon.png
@@ -140,7 +140,7 @@ grob-backplot/
   build.js  protect.mjs  vercel.json  package.json  package-lock.json
   README.md  HANDOVER.md  .gitignore  .env.example
 ```
-Do not upload `node_modules/`, `public/` or `api/`. Upgrading from 3.7.1: replace `src/cnc-backplot.html`, `README.md` and `HANDOVER.md`. From 3.6.1: replace `src/cnc-backplot.html`,
+Do not upload `node_modules/`, `public/` or `api/`. Upgrading from 3.8 / 3.8.1: replace `src/cnc-backplot.html` and `HANDOVER.md`. From 3.7.1: also `README.md`. From 3.6.1: replace `src/cnc-backplot.html`,
 `README.md`, `HANDOVER.md` and add the folders `reference/` and `tools/` (not served, not needed by Vercel).
 
 ### 0.11 Working rules for the next changes
@@ -863,4 +863,28 @@ different engine, the way CAM simulators work:
 - Renderer: per-vertex colour attribute (`c`, uniform `vc`) used only by the blank chunks.
 - Tests: `stocktest.py` / `stockshot.py` (box + cylinder on the basic example, scrub back to 50 %, ring on the
   blisk CLS, remove); full sweep 86 checks pass; check-master identical; protected build tested on HTTPS.
+
+## 51. Version 3.8.1: Translate first, then Rotate (part, fixture, blank)
+
+- Part model, Fixture and Blank tabs: one row **Translate X Y Z (mm)**, then one row **Rotate X Y Z (°)**,
+  in that order, same layout in all three.
+- The blank can now be translated and rotated whatever its kind (block, cylinder / ring, file). The blank
+  turns about its own centre, then moves; block and cylinder keep their exact shape (the distance is taken
+  in the turned frame), a file blank's triangles are turned.
+- Opening a blank file that is not closed (open edges) gives a warning in Events: inside / outside cannot be
+  told reliably for an open surface; export the blank as a solid.
+- The Blank tab is redrawn after the change that caused it (no more "node is no longer a child" error when
+  editing a field and leaving it).
+- Checks: full sweep 86 pass, check-master identical, transform test (`xftest.py`), protected build on HTTPS.
+
+## 52. Version 3.8.2: material removal in the undocked window
+
+- Undocked, the material was not removed (or showed the whole program's cut while playing from the
+  start): the removal ran on the main window's frame clock, and the browser holds back the frames of a
+  window that is behind another one or on a monitor not in focus. The removal now runs on the
+  simulation window's clock when undocked (like playback, `simRAF`), and a request left waiting in a held-back window
+  is dropped after 0.5 s so a new one can start (e.g. when undocking during a run).
+- Test `undocktest.py`: blank, undock, the main window's frames blocked on purpose, play: the material
+  follows the tool (3.8 stayed at the full-program cut). Passes on the source and on the protected build.
+  Full sweep 86 pass, check-master identical.
 
